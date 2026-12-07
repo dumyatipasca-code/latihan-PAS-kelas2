@@ -24,7 +24,11 @@ C. Catatan
   lalu tutup dan buka lagi agar versi baru tampil.
 - Nilai terbaik tersimpan di masing-masing perangkat.
 
-D. Kalau ikon masih belum muncul
+D. CEK OTOMATIS: buka alamat aplikasi dengan tambahan #cek di belakangnya, contoh:
+   https://NAMA-AKUN-GITHUB.github.io/latihan-pas-kelas2/#cek
+   Halaman akan menunjukkan file mana yang belum terunggah.
+
+E. Kalau ikon masih belum muncul
 - Pastikan file icon-192.png bisa dibuka di:
   https://NAMA-AKUN-GITHUB.github.io/latihan-pas-kelas2/icon-192.png
 - Hapus aplikasi lama dari layar utama, buka alamatnya lagi, lalu pasang ulang.
