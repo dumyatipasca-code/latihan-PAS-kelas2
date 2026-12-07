@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc93c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PAS Kelas 2">
+<title>Latihan PAS Kelas 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;700;800&family=Amiri:wght@400;700&display=swap">
+<style>
+/* VOICE: ceria, hangat, untuk anak 7–8 tahun dan orang tua yang mendampingi
+   IDEA: rak buku tulis sekolah — tiap mapel satu sampul buku berwarna
+   PICTURE: deretan sampul buku mapel; saat mengerjakan, kartu soal besar seperti lembar buku bergaris
+   COLOUR and TYPE: kuning cerah dominan, biru tinta pendukung, merah aksen; Baloo 2 + Nunito
+   LAYOUT: judul + nama anak, rak mapel, lalu layar soal satu per satu */
+:root{color-scheme:light dark;--bg:light-dark(#fff7dc,#1b1a2e);--paper:light-dark(#ffffff,#26253d);--ink:light-dark(#1f2340,#f3f1ff);--soft:light-dark(#5b5f80,#b9b6d8);--line:light-dark(#e8dfc2,#3a3858);--blue:#2f5bea;--red:#e8483b;--green:#1f9d55;--yellow:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.bal{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--yellow);color:#1f2340;padding:22px 0 26px;border-bottom:4px solid #1f2340}
+.top .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:800;text-wrap:balance}
+.top p{margin:4px 0 0;font-weight:700}
+.namebox label{display:block;font-weight:800;font-size:14px}
+.namebox input{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:3px solid #1f2340;width:min(260px,80vw);background:#fff;color:#1f2340}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Latihan Soal PAS Ganjil<br>Kelas 2 SD</h1>
+      <p>8 mata pelajaran · 315 soal · pilih mapel lalu kerjakan</p>
+    </div>
+    <div class="namebox">
+      <button id="pasang" class="hide" style="font:800 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:3px solid #1f2340;background:#2f5bea;color:#fff;margin-bottom:10px;cursor:pointer">Pasang aplikasi</button>
+      <label for="nama">Nama anak</label>
+      <input id="nama" placeholder="Tulis nama di sini" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<style>
+#home{padding:26px 0 40px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:22px;font-weight:700}
+.seg{display:inline-flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:9px 14px;min-height:44px;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px}
+.hint{color:var(--soft);font-size:15px;margin:-10px 0 20px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:18px}
+.book{position:relative;text-align:left;border:3px solid #1f2340;border-radius:8px 18px 18px 8px;padding:18px 18px 16px 30px;background:var(--c);color:#fff;min-height:170px;display:flex;flex-direction:column;gap:6px;box-shadow:6px 6px 0 #1f2340;transition:transform .15s}
+.book:hover{transform:translate(-2px,-2px)}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:rgba(0,0,0,.22);border-radius:5px 0 0 5px}
+.book .ab{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
+.book h3{font-size:22px;font-weight:800}
+.book .n{font-weight:700;opacity:.95;font-size:15px}
+.book .best{margin-top:auto;font-size:14px;font-weight:800;background:rgba(255,255,255,.22);border-radius:10px;padding:3px 10px;align-self:flex-start}
+</style>
+<main id="home" class="wrap">
+  <div class="opts">
+    <span>Cara mengerjakan:</span>
+    <span class="seg" role="group" aria-label="Mode">
+      <button id="mLat" aria-pressed="true">Latihan</button>
+      <button id="mUji" aria-pressed="false">Ujian</button>
+    </span>
+    <label class="chk"><input type="checkbox" id="acak"> Acak urutan soal</label>
+  </div>
+  <p class="hint" id="modeHint">Mode Latihan: setelah memilih jawaban, langsung tahu benar atau salah.</p>
+  <div class="shelf" id="shelf"></div>
+</main>
+
+<style>
+#quiz{padding:18px 0 40px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qbar h2{font-size:26px;font-weight:800}
+.pill{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.btn{border:3px solid #1f2340;border-radius:14px;background:var(--paper);padding:10px 18px;min-height:48px;font-weight:800;box-shadow:3px 3px 0 #1f2340}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.ok{background:var(--green);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.prog{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.card{background:var(--paper);border:3px solid #1f2340;border-radius:20px;padding:clamp(18px,3vw,30px);background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 37px);background-position:0 18px}
+.qno{font:800 18px "Baloo 2",sans-serif;color:var(--red)}
+.qtext{font-size:clamp(20px,2.6vw,24px);font-weight:700;white-space:pre-line;margin:6px 0 18px}
+.ans{display:grid;gap:12px}
+.ar{font-family:Amiri,"Traditional Arabic",serif;font-weight:700;line-height:1.9;unicode-bidi:isolate}
+.qtext .ar{display:block;text-align:right;font-size:1.55em;margin:6px 0;color:var(--blue)}
+.ans .ar{font-size:1.4em}
+.rev .ar{font-size:1.3em}
+.ans button{display:flex;gap:14px;align-items:center;text-align:left;border:3px solid var(--ink);border-radius:16px;background:var(--paper);padding:12px 14px;min-height:60px;font-size:19px;font-weight:700}
+.ans button b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#1f2340;font-family:"Baloo 2",sans-serif}
+.ans button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ans button.right{background:var(--green);color:#fff;border-color:var(--green)}
+.ans button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.fb{min-height:30px;font-weight:800;margin-top:12px;font-size:19px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.grid button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-weight:800}
+.grid button.done{background:#cfe0ff;color:#1f2340;border-color:var(--blue)}
+.grid button.r{background:#bdeccd;color:#1f2340;border-color:var(--green)}
+.grid button.w{background:#ffc9c3;color:#1f2340;border-color:var(--red)}
+.grid button.cur{outline:3px solid var(--ink)}
+</style>
+<section id="quiz" class="wrap hide">
+  <div class="qbar">
+    <h2 id="qTitle"></h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="pill" id="qCount"></span>
+      <button class="btn" id="baca">Bacakan soal</button>
+      <button class="btn" id="keluar">Kembali</button>
+    </div>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+  <div class="card">
+    <div class="qno" id="qNo"></div>
+    <div class="qtext" id="qText"></div>
+    <div class="ans" id="ans"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">‹ Sebelumnya</button>
+    <button class="btn ok" id="selesai">Selesai &amp; lihat nilai</button>
+    <button class="btn pri" id="next">Berikutnya ›</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+#result{padding:24px 0 40px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center;background:var(--paper);border:3px solid #1f2340;border-radius:20px;padding:24px}
+.big{width:clamp(120px,22vw,170px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--c,var(--blue));color:#fff;font:800 clamp(44px,8vw,64px) "Baloo 2",sans-serif;border:4px solid #1f2340}
+.score h2{font-size:clamp(26px,4vw,36px)}
+.score p{margin:6px 0 0;font-weight:700}
+.rbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rev{margin-top:24px;display:grid;gap:10px}
+.rev div{background:var(--paper);border-left:8px solid var(--green);border-radius:12px;padding:12px 16px}
+.rev div.x{border-left-color:var(--red)}
+.rev .q{font-weight:700;white-space:pre-line}
+.rev small{display:block;font-size:15px;color:var(--soft);font-weight:700;margin-top:4px}
+@media(max-width:600px){.score{grid-template-columns:1fr;justify-items:center;text-align:center}.rbtn{justify-content:center}}
+</style>
+<section id="result" class="wrap hide">
+  <div class="score">
+    <div class="big" id="rNilai"></div>
+    <div>
+      <h2 id="rMsg"></h2>
+      <p id="rInfo"></p>
+      <div class="rbtn">
+        <button class="btn pri" id="ulang">Kerjakan lagi</button>
+        <button class="btn" id="ulangSalah">Ulangi yang salah</button>
+        <button class="btn" id="pulang">Pilih mapel lain</button>
+      </div>
+    </div>
+  </div>
+  <h3 class="bal" style="font-size:24px;margin-top:26px">Pembahasan jawaban</h3>
+  <div class="rev" id="rev"></div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(15,15,35,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal>div{background:var(--paper);border:3px solid #1f2340;border-radius:20px;padding:24px;max-width:420px;width:100%}
+.modal p{font-weight:700;font-size:19px;margin:0 0 16px}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+footer{color:var(--soft);font-size:14px;padding:10px 0 30px}
+</style>
+<div class="modal hide" id="modal"><div><p id="mText"></p><div class="row"><button class="btn" id="mNo">Belum</button><button class="btn ok" id="mYes">Ya, selesai</button></div></div></div>
+<footer class="wrap">Soal disusun mengikuti materi umum semester ganjil Kelas 2 SD (Kurikulum Merdeka). Sesuaikan dengan buku dan kisi-kisi dari sekolah.</footer>
+
+<script>
+{
+const P1="Bacalah teks berikut!\nDayu bangun pagi-pagi. Ia mandi, lalu sarapan bersama Ibu. Setelah itu, Dayu berangkat ke sekolah dengan gembira.\n\n";
+const P2="Bacalah teks berikut!\nHari Minggu, Rani dan Ayah pergi ke kebun. Di kebun ada pohon mangga. Buah mangganya sudah matang. Rani memetik mangga dengan hati-hati.\n\n";
+
+// Format: "Soal|jawaban benar|pilihan salah|pilihan salah"
+const MAPEL=[
+{id:"pai",nama:"Pendidikan Agama Islam",ab:"PAI",c:"#1f9d55",soal:[
+"Bab 1 · Ayo Belajar Al-Qur'an\nSurah An-Nās terdiri dari … ayat.|6|5|7",
+"Bab 1 · Ayo Belajar Al-Qur'an\nPerhatikan bacaan berikut!\nكَتَبَ\nBacaan huruf hijaiah bersambung di atas adalah …|kataba|kutiba|kitabu",
+"Bab 1 · Ayo Belajar Al-Qur'an\nPerhatikan ayat berikut!\nقُلْ أَعُوْذُ بِرَبِّ النَّاسِ\nArti ayat tersebut adalah: Katakanlah, \"Aku berlindung kepada …\"|Tuhannya manusia|Raja malaikat|Para nabi",
+"Bab 1 · Ayo Belajar Al-Qur'an\nPerhatikan ayat berikut!\nقُلْ أَعُوْذُ بِرَبِّ النَّاسِ\nLanjutan ayat tersebut adalah …|مَلِكِ النَّاسِ|مِنَ الْجِنَّةِ وَالنَّاسِ|إِلٰهِ النَّاسِ",
+"Bab 1 · Ayo Belajar Al-Qur'an\nDalam Surah An-Nās, kita memohon perlindungan kepada Allah dari kejahatan …|Setan yang membisikkan keburukan|Hewan buas|Hujan deras",
+"Bab 1 · Ayo Belajar Al-Qur'an\nMembaca Al-Qur'an dengan pelan, jelas, dan benar disebut membaca dengan …|Tartil|Cepat-cepat|Berbisik",
+"Bab 1 · Ayo Belajar Al-Qur'an\nHuruf hijaiah yang tidak bisa disambung dengan huruf sesudahnya adalah …|ا (alif)|ب (ba)|ت (ta)",
+"Bab 1 · Ayo Belajar Al-Qur'an\nMakhārijul ḥurūf artinya …|Tempat keluarnya huruf|Jumlah huruf hijaiah|Tanda baca Al-Qur'an",
+"Bab 2 · Mari Mengenal Allah Swt.\nAsmaulhusna berjumlah … nama.|99|25|50",
+"Bab 2 · Mari Mengenal Allah Swt.\nTulisan Arab Asmaulhusna Al-Ḥafīẓ (Maha Memelihara) adalah …|الْحَفِيْظُ|الْوَلِيُّ|الْخَبِيْرُ",
+"Bab 2 · Mari Mengenal Allah Swt.\nAl-Walī artinya Allah Maha …|Melindungi|Memelihara|Pengasih",
+"Bab 2 · Mari Mengenal Allah Swt.\nPerhatikan Asmaulhusna berikut!\nالْعَلِيْمُ\nArtinya Allah Maha …|Mengetahui|Melindungi|Pencipta",
+"Bab 2 · Mari Mengenal Allah Swt.\nAl-Khabīr artinya Allah Maha …|Teliti|Suci|Pemaaf",
+"Bab 2 · Mari Mengenal Allah Swt.\nMeneladani Asmaulhusna Al-'Alīm, kita harus …|Rajin belajar|Malas membaca|Sering bolos sekolah",
+"Bab 2 · Mari Mengenal Allah Swt.\nMengerjakan PR dengan teliti dan penuh tanggung jawab adalah cara meneladani Asmaulhusna …|Al-Khabīr|Al-Walī|Al-Ḥafīẓ",
+"Bab 2 · Mari Mengenal Allah Swt.\nSetelah berusaha dan berdoa, kita berserah diri kepada Allah. Sikap ini disebut …|Tawakal|Sombong|Malas",
+"Bab 3 · Ayo Berperilaku Terpuji\nNabi Muhammad saw. adalah\nأُسْوَةٌ حَسَنَةٌ\nbagi kita. Artinya, beliau adalah …|Teladan yang baik|Raja yang kaya|Orang yang kuat",
+"Bab 3 · Ayo Berperilaku Terpuji\nEmpati artinya …|Ikut merasakan perasaan orang lain|Tidak peduli pada teman|Suka pamer",
+"Bab 3 · Ayo Berperilaku Terpuji\nDoni sedih karena pensilnya hilang. Sikap empati yang tepat adalah …|Meminjamkan pensil dan menghiburnya|Menertawakannya|Pura-pura tidak tahu",
+"Bab 3 · Ayo Berperilaku Terpuji\nContoh bertutur kata lembut kepada ibu adalah …|\"Bu, bolehkah saya minta tolong?\"|\"Cepat ambilkan!\"|\"Aku tidak mau!\"",
+"Bab 3 · Ayo Berperilaku Terpuji\nContoh sikap menyayangi sesama manusia adalah …|Menjenguk teman yang sakit|Mengejek teman|Merebut mainan adik",
+"Bab 3 · Ayo Berperilaku Terpuji\nJujur artinya …|Berkata sesuai kenyataan|Suka berbohong|Suka mengambil barang orang",
+"Bab 3 · Ayo Berperilaku Terpuji\nKamu menemukan uang di dalam kelas. Sikap jujur yang tepat adalah …|Menyerahkannya kepada guru|Membelikannya jajan|Menyimpannya diam-diam",
+"Bab 3 · Ayo Berperilaku Terpuji\nTanpa sengaja kamu memecahkan gelas di rumah. Sikap jujur yang tepat adalah …|Mengaku dan meminta maaf|Menyalahkan adik|Menyembunyikan pecahannya",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nAzan adalah panggilan Allah kepada hamba-Nya untuk melaksanakan …|Salat|Puasa|Zakat",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nOrang yang mengumandangkan azan disebut …|Muazin|Imam|Makmum",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nPerhatikan lafal berikut!\nقَدْ قَامَتِ الصَّلَاةُ\nLafal tersebut diucapkan ketika …|Ikamah, tanda salat segera dimulai|Azan subuh saja|Berdoa setelah salat",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nKetika muazin mengucapkan\nحَيَّ عَلَى الصَّلَاةِ\nkita menjawab …|لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ|اَلْحَمْدُ لِلّٰهِ|أَسْتَغْفِرُ اللّٰهَ",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nSalat fardu dalam sehari semalam ada … waktu.|5|3|7",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nSalat yang dikerjakan pada pagi hari sebelum matahari terbit adalah salat …|Subuh|Zuhur|Isya",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nSalat Magrib dikerjakan sebanyak … rakaat.|3|2|4",
+"Bab 4 · Alhamdulillah, Aku Bisa Salat\nKetika azan berkumandang, anak yang disiplin akan …|Segera berwudu lalu salat|Menunda sampai malam|Melanjutkan bermain",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nKaum Nabi Nuh a.s. tidak mau menyembah Allah, tetapi justru menyembah …|Berhala|Malaikat|Nabi",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nNabi Nuh a.s. berdakwah kepada kaumnya dalam waktu yang sangat lama, yaitu sekitar … tahun.|950|50|10",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nTulisan Arab nama Nabi Nuh adalah …|نُوْحٌ|مُوْسٰى|عِيْسٰى",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nAllah Swt. memerintahkan Nabi Nuh a.s. untuk membuat …|Kapal yang sangat besar|Rumah bertingkat|Jembatan panjang",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nKaum Nabi Nuh a.s. yang ingkar ditimpa azab berupa …|Banjir bandang|Gempa bumi|Kemarau panjang",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nAnak Nabi Nuh a.s. yang tidak mau naik kapal bernama …|Kan'an|Ismail|Yusuf",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nUrutan kisah Nabi Nuh a.s. yang benar adalah …|Berdakwah – kaumnya menolak – membuat kapal – banjir datang|Banjir datang – membuat kapal – berdakwah – kaumnya menolak|Membuat kapal – banjir datang – berdakwah – kaumnya menolak",
+"Bab 5 · Asyiknya Belajar Kisah Nabi Nuh a.s.\nSikap Nabi Nuh a.s. yang patut kita teladani adalah …|Sabar dan kerja keras|Mudah marah|Cepat menyerah"
+]},
+{id:"ppkn",nama:"Pendidikan Pancasila",ab:"PP",c:"#e8483b",soal:[
+"Dasar negara Indonesia adalah …|Pancasila|Garuda|Merah Putih",
+"Pancasila terdiri dari … sila.|5|4|6",
+"Lambang sila pertama Pancasila adalah …|Bintang|Rantai|Padi dan kapas",
+"Lambang sila kedua Pancasila adalah …|Rantai|Bintang|Pohon beringin",
+"Lambang sila ketiga Pancasila adalah …|Pohon beringin|Kepala banteng|Rantai",
+"Lambang sila keempat Pancasila adalah …|Kepala banteng|Pohon beringin|Bintang",
+"Lambang sila kelima Pancasila adalah …|Padi dan kapas|Kepala banteng|Rantai",
+"Bunyi sila pertama Pancasila adalah …|Ketuhanan Yang Maha Esa|Persatuan Indonesia|Kemanusiaan yang adil dan beradab",
+"Bunyi sila ketiga Pancasila adalah …|Persatuan Indonesia|Ketuhanan Yang Maha Esa|Keadilan sosial bagi seluruh rakyat Indonesia",
+"Lambang negara Indonesia adalah …|Garuda Pancasila|Bendera Merah Putih|Pohon beringin",
+"Semboyan yang tertulis pada pita Garuda Pancasila adalah …|Bhinneka Tunggal Ika|Indonesia Raya|Tut Wuri Handayani",
+"Arti Bhinneka Tunggal Ika adalah …|Berbeda-beda tetapi tetap satu|Bersatu kita teguh|Merdeka atau mati",
+"Bendera negara Indonesia berwarna …|Merah putih|Merah biru|Kuning hijau",
+"Lagu kebangsaan Indonesia adalah …|Indonesia Raya|Bagimu Negeri|Garuda Pancasila",
+"Berdoa sebelum belajar sesuai dengan sila ke- …|1|3|5",
+"Menghormati teman yang sedang beribadah sesuai agamanya mengamalkan sila ke- …|1|2|4",
+"Menolong teman yang sedang sakit mengamalkan sila ke- …|2|1|5",
+"Bermain bersama teman dari suku yang berbeda mengamalkan sila ke- …|3|1|4",
+"Memilih ketua kelas dengan musyawarah mengamalkan sila ke- …|4|2|3",
+"Membagi kue dengan adil kepada adik dan kakak mengamalkan sila ke- …|5|3|1",
+"Aturan di rumah biasanya dibuat oleh …|Orang tua|Guru|Teman",
+"Contoh aturan di sekolah adalah …|Datang tepat waktu|Bermain sampai malam|Makan di kelas saat belajar",
+"Jika melanggar aturan, kita akan mendapat …|Sanksi|Hadiah|Pujian",
+"Manfaat mematuhi aturan adalah …|Hidup menjadi tertib dan teratur|Sering dimarahi|Banyak masalah",
+"Contoh aturan di rumah adalah …|Merapikan tempat tidur setelah bangun|Bermain di jalan raya|Tidur larut malam",
+"Saat mengikuti upacara bendera, sikap kita harus …|Tertib dan khidmat|Bercanda dengan teman|Duduk di lantai",
+"Sampah sebaiknya dibuang …|Di tempat sampah|Di sungai|Di kolong meja",
+"Indonesia memiliki banyak suku, agama, dan budaya. Sikap kita adalah …|Saling menghormati|Saling mengejek|Memilih-milih teman",
+"Teman yang berbeda agama sedang merayakan hari raya. Sikap kita adalah …|Menghormati|Mengganggu|Menertawakan",
+"Gotong royong artinya …|Bekerja sama|Bekerja sendiri|Bermain sendiri",
+"Contoh gotong royong di sekolah adalah …|Kerja bakti membersihkan kelas|Mencontek saat ulangan|Pulang lebih awal",
+"Lingkungan terdekat bagi seorang anak adalah …|Keluarga|Pasar|Kantor",
+"Anggota keluarga inti terdiri dari …|Ayah, ibu, dan anak|Kakek dan nenek saja|Paman dan bibi",
+"Sikap kita kepada guru di sekolah adalah …|Hormat dan patuh|Membantah|Tidak peduli",
+"Jika teman berbeda pendapat dengan kita, sikap kita adalah …|Menghargai pendapatnya|Memarahinya|Tidak mau berteman",
+"Sikap kita kepada teman yang berbeda warna kulit adalah …|Tetap berteman dengan baik|Menjauhinya|Mengejeknya",
+"Petugas piket kelas bertugas …|Membersihkan kelas|Mengajar teman|Pulang duluan",
+"Lampu lalu lintas berwarna merah artinya …|Berhenti|Jalan terus|Hati-hati lalu jalan",
+"Tempat menyeberang jalan yang aman adalah …|Zebra cross|Tengah perempatan|Belakang bus",
+"Hari Kemerdekaan Indonesia diperingati setiap tanggal …|17 Agustus|1 Juni|2 Mei"
+]},
+{id:"bindo",nama:"Bahasa Indonesia",ab:"BI",c:"#2f5bea",soal:[
+"Huruf vokal adalah …|a, i, u, e, o|b, c, d, f, g|k, l, m, n, p",
+"Kata \"buku\" terdiri dari … suku kata.|2|3|4",
+"Pemenggalan suku kata \"sepatu\" yang benar adalah …|se-pa-tu|sep-a-tu|sepa-tu",
+"Huruf kapital digunakan pada …|Awal kalimat|Tengah kata|Akhir kalimat",
+"Kalimat berita diakhiri dengan tanda …|Titik (.)|Tanya (?)|Seru (!)",
+"Kalimat tanya diakhiri dengan tanda …|Tanya (?)|Titik (.)|Koma (,)",
+"Kalimat perintah biasanya diakhiri dengan tanda …|Seru (!)|Koma (,)|Tanya (?)",
+"Penulisan kalimat yang benar adalah …|Budi pergi ke pasar.|budi pergi ke pasar.|budi Pergi ke pasar",
+"Kata tanya untuk menanyakan tempat adalah …|Di mana|Kapan|Siapa",
+"Kata tanya untuk menanyakan waktu adalah …|Kapan|Di mana|Apa",
+"Kata tanya untuk menanyakan orang adalah …|Siapa|Berapa|Mengapa",
+"Lawan kata \"besar\" adalah …|Kecil|Gemuk|Luas",
+"Lawan kata \"tinggi\" adalah …|Pendek|Panjang|Besar",
+"Persamaan kata \"pandai\" adalah …|Pintar|Malas|Bodoh",
+"Persamaan kata \"senang\" adalah …|Gembira|Sedih|Marah",
+"Kata yang menunjukkan sifat adalah …|Rajin|Lari|Meja",
+"Ketika diberi hadiah oleh teman, kita mengucapkan …|Terima kasih|Maaf|Permisi",
+"Ketika berbuat salah, kita mengucapkan …|Maaf|Terima kasih|Selamat",
+"Ketika meminta bantuan, kita mengucapkan kata …|Tolong|Maaf|Selamat",
+P1+"Siapa yang bangun pagi-pagi?|Dayu|Ibu|Ayah",
+P1+"Dayu sarapan bersama …|Ibu|Ayah|Kakak",
+P1+"Setelah sarapan, Dayu …|Berangkat ke sekolah|Tidur lagi|Bermain di rumah",
+P2+"Rani pergi ke kebun bersama …|Ayah|Ibu|Adik",
+P2+"Rani pergi ke kebun pada hari …|Minggu|Senin|Sabtu",
+P2+"Buah apa yang dipetik Rani?|Mangga|Jeruk|Rambutan",
+"Alat yang digunakan untuk menulis adalah …|Pensil|Penggaris|Tas",
+"Ibu memasak di …|Dapur|Kamar mandi|Teras",
+"Urutan kegiatan pagi yang benar adalah …|Bangun tidur – mandi – sarapan – berangkat sekolah|Sarapan – bangun tidur – mandi – berangkat sekolah|Berangkat sekolah – mandi – bangun tidur – sarapan",
+"Huruf awal kata \"kucing\" adalah …|k|c|g",
+"Susunan huruf \"u – k – u – b\" yang benar menjadi kata …|buku|kubu|ubuk",
+"Kalimat yang susunannya benar adalah …|Adik minum susu.|Susu adik minum.|Minum adik susu.",
+"Contoh permainan tradisional adalah …|Congklak|Game di ponsel|Robot mainan",
+"Karya sastra berupa kata-kata indah yang disusun dalam bait disebut …|Puisi|Dongeng|Surat",
+"Ketika membaca puisi di depan kelas, suara kita harus …|Jelas dan lantang|Pelan sekali|Sambil berbisik",
+"Sebelum makan, kita harus … tangan.|Mencuci|Mengotori|Memukul",
+"Contoh kata ulang adalah …|Rumah-rumah|Rumah|Merumah",
+"Huruf yang hilang pada kata \"s _ k o l a h\" adalah …|e|a|i",
+"Nama hari sesudah Senin adalah …|Selasa|Rabu|Minggu",
+"Dalam satu minggu ada … hari.|7|5|10",
+"Contoh kalimat ajakan adalah …|Ayo, kita bermain bersama!|Adik sedang tidur.|Di mana bukumu?"
+]},
+{id:"mtk",nama:"Matematika",ab:"MTK",c:"#f08a24",soal:[
+"345 dibaca …|Tiga ratus empat puluh lima|Tiga ratus lima puluh empat|Empat ratus tiga puluh lima",
+"Lambang bilangan dari \"lima ratus dua belas\" adalah …|512|521|502",
+"Angka 7 pada bilangan 274 menempati nilai tempat …|Puluhan|Satuan|Ratusan",
+"Nilai angka 3 pada bilangan 352 adalah …|300|30|3",
+"600 + 40 + 8 = …|648|684|468",
+"Tanda yang tepat untuk 125 … 152 adalah …|<|>|=",
+"Bilangan yang paling besar adalah …|790|709|779",
+"Urutan bilangan dari yang terkecil adalah …|215, 251, 512|512, 251, 215|251, 215, 512",
+"Bilangan sesudah 399 adalah …|400|398|390",
+"Bilangan sebelum 500 adalah …|499|501|490",
+"10, 20, 30, …, 50\nBilangan yang tepat untuk mengisi titik-titik adalah …|40|35|45",
+"100, 200, 300, …\nBilangan berikutnya adalah …|400|310|500",
+"25 + 34 = …|59|69|49",
+"47 + 36 = …|83|73|713",
+"125 + 213 = …|338|328|348",
+"78 − 45 = …|33|43|23",
+"92 − 37 = …|55|65|45",
+"350 − 120 = …|230|220|240",
+"456 + 100 = …|556|466|457",
+"Bilangan genap adalah …|24|17|35",
+"Bilangan ganjil adalah …|43|28|50",
+"Ani punya 25 kelereng. Ani diberi kakak 18 kelereng lagi. Jumlah kelereng Ani sekarang …|43|33|42",
+"Ibu membeli 45 butir telur. Sebanyak 12 butir pecah. Telur yang tidak pecah ada …|33|57|23",
+"Di kelas ada 15 siswa laki-laki dan 17 siswa perempuan. Jumlah semua siswa ada …|32|22|31",
+"Pak Tani memanen 250 jagung. Sebanyak 130 jagung dijual. Sisa jagung Pak Tani …|120|130|380",
+"3 × 5 sama artinya dengan …|5 + 5 + 5|3 + 3 + 3|3 + 5",
+"2 × 4 = …|8|6|10",
+"4 × 3 = …|12|7|16",
+"Ada 3 piring. Setiap piring berisi 4 kue. Jumlah semua kue ada …|12|7|10",
+"Ayah memberi Budi uang Rp2.000 dan Ibu memberi Rp5.000. Uang Budi sekarang …|Rp7.000|Rp3.000|Rp6.000",
+"1 ratusan sama dengan … puluhan.|10|100|1",
+"2 ratusan + 5 puluhan + 3 satuan = …|253|235|523",
+"30 + … = 50|20|30|80",
+"5, 10, 15, 20, …\nBilangan berikutnya adalah …|25|21|30",
+"Bilangan tiga angka yang paling besar adalah …|999|900|100"
+]},
+{id:"seni",nama:"Seni Budaya",ab:"SB",c:"#b03ea8",soal:[
+"Warna primer (warna pokok) adalah …|Merah, kuning, biru|Hijau, ungu, jingga|Hitam, putih, abu-abu",
+"Warna merah dicampur warna kuning menjadi warna …|Jingga|Hijau|Ungu",
+"Warna biru dicampur warna kuning menjadi warna …|Hijau|Jingga|Cokelat",
+"Warna merah dicampur warna biru menjadi warna …|Ungu|Hijau|Kuning",
+"Warna hitam dicampur warna putih menjadi warna …|Abu-abu|Merah muda|Cokelat",
+"Warna daun yang masih segar adalah …|Hijau|Ungu|Hitam",
+"Garis yang bentuknya seperti gigi gergaji disebut garis …|Zig-zag|Lurus|Lengkung",
+"Bentuk pelangi menyerupai garis …|Lengkung|Lurus|Zig-zag",
+"Alat untuk mewarnai gambar adalah …|Krayon|Penghapus|Gunting",
+"Karya seni dengan menempelkan potongan bahan seperti biji-bijian atau kertas disebut …|Kolase|Lukisan|Patung",
+"Bahan yang dapat digunakan untuk membuat kolase adalah …|Biji-bijian dan daun kering|Air dan minyak|Pasir basah",
+"Karya dari gabungan potongan-potongan gambar yang ditempel disebut …|Montase|Origami|Batik",
+"Menggambar ekspresi artinya menggambar untuk …|Mengungkapkan perasaan|Menghitung angka|Menulis huruf",
+"Cepat atau lambatnya sebuah lagu disebut …|Tempo|Nada|Lirik",
+"Keras atau lemahnya suara dalam lagu disebut …|Dinamika|Tempo|Irama",
+"Do, re, mi, …\nNada sesudah mi adalah …|Fa|Sol|La",
+"Not angka 1 dibaca …|Do|Re|Si",
+"Not angka 5 dibaca …|Sol|Fa|La",
+"Lagu \"Gundul-Gundul Pacul\" berasal dari daerah …|Jawa Tengah|Papua|Sumatra Barat",
+"Lagu \"Ampar-Ampar Pisang\" berasal dari daerah …|Kalimantan Selatan|Bali|Aceh",
+"Lagu \"Rasa Sayange\" berasal dari daerah …|Maluku|Jawa Barat|Riau",
+"Alat musik dari bambu yang dimainkan dengan cara digoyang adalah …|Angklung|Gitar|Piano",
+"Gamelan adalah alat musik tradisional dari daerah …|Jawa|Papua|Kalimantan",
+"Alat musik yang dimainkan dengan cara dipukul adalah …|Gendang|Seruling|Gitar",
+"Alat musik yang dimainkan dengan cara ditiup adalah …|Seruling|Gendang|Gitar",
+"Alat musik yang dimainkan dengan cara dipetik adalah …|Gitar|Drum|Angklung",
+"Bunyi panjang pendek yang teratur dalam lagu disebut …|Irama|Warna|Garis",
+"Gerakan tari biasanya diiringi dengan …|Musik|Gambar|Tulisan",
+"Tari Saman berasal dari daerah …|Aceh|Bali|Jawa Timur",
+"Tari Kecak berasal dari daerah …|Bali|Aceh|Papua",
+"Kesenian Reog Ponorogo berasal dari provinsi …|Jawa Timur|Jawa Barat|Sumatra Utara",
+"Gerakan tangan direntangkan dan dikepakkan dalam tari meniru gerak …|Burung|Ikan|Kucing",
+"Bahan untuk membuat gerabah adalah …|Tanah liat|Kain|Plastik",
+"Origami adalah seni melipat …|Kertas|Kayu|Batu",
+"Gambar diberi warna supaya terlihat …|Indah dan menarik|Kotor|Rusak",
+"Setelah selesai berkarya, alat dan bahan sebaiknya …|Dibersihkan dan dirapikan|Dibuang|Dibiarkan berserakan",
+"Gambar matahari biasanya berbentuk …|Lingkaran|Segitiga|Persegi",
+"Warna langit pada siang hari yang cerah adalah …|Biru|Hitam|Cokelat",
+"Bernyanyi secara bersama-sama dalam kelompok disebut …|Paduan suara|Solo|Duet",
+"Sikap tubuh yang baik saat bernyanyi adalah …|Berdiri tegak dan rileks|Membungkuk|Berbaring"
+]},
+{id:"pjok",nama:"PJOK",ab:"OR",c:"#0f9aa8",soal:[
+"Gerak berpindah tempat disebut gerak …|Lokomotor|Nonlokomotor|Manipulatif",
+"Contoh gerak lokomotor adalah …|Berjalan|Membungkuk|Memutar pinggang",
+"Gerak yang dilakukan tanpa berpindah tempat disebut gerak …|Nonlokomotor|Lokomotor|Manipulatif",
+"Contoh gerak nonlokomotor adalah …|Membungkuk|Berlari|Melompat jauh",
+"Gerak yang menggunakan alat atau benda disebut gerak …|Manipulatif|Lokomotor|Nonlokomotor",
+"Contoh gerak manipulatif adalah …|Melempar bola|Berjalan|Membungkuk",
+"Menangkap bola sebaiknya menggunakan …|Kedua tangan|Satu kaki|Kepala",
+"Menendang bola menggunakan …|Kaki|Tangan|Kepala",
+"Sebelum berolahraga, kita harus melakukan …|Pemanasan|Pendinginan|Tidur",
+"Tujuan pemanasan sebelum olahraga adalah …|Mencegah cedera|Membuat lelah|Membuat lapar",
+"Setelah berolahraga, kita melakukan …|Pendinginan|Pemanasan|Lari cepat",
+"Pakaian olahraga yang baik adalah …|Longgar dan menyerap keringat|Sempit dan tebal|Pakaian pesta",
+"Saat berlari, pandangan mata sebaiknya ke arah …|Depan|Belakang|Bawah kaki",
+"Permainan melompati kotak-kotak dengan satu kaki adalah …|Engklek|Petak umpet|Gobak sodor",
+"Memutar pinggang ke kanan dan ke kiri termasuk gerak …|Nonlokomotor|Lokomotor|Manipulatif",
+"Gerakan guling depan dilakukan di atas …|Matras|Lantai batu|Aspal",
+"Berdiri dengan satu kaki seperti burung bangau melatih …|Keseimbangan|Kecepatan|Kekuatan tangan",
+"Senam irama dilakukan dengan iringan …|Musik|Peluit saja|Tanpa suara",
+"Mandi sebaiknya dilakukan … kali sehari.|2|1|5",
+"Kita menggosok gigi sebelum …|Tidur malam|Bermain|Berolahraga",
+"Kuku dipotong secara teratur agar …|Bersih dan tidak ada kuman|Terlihat panjang|Mudah patah",
+"Makanan yang mengandung karbohidrat adalah …|Nasi|Bayam|Jeruk",
+"Sayur dan buah banyak mengandung …|Vitamin|Lemak|Gula",
+"Minuman yang paling baik untuk tubuh adalah …|Air putih|Minuman bersoda|Es sirup",
+"Jajanan yang sehat adalah jajanan yang …|Bersih dan tertutup|Dihinggapi lalat|Berwarna mencolok",
+"Anak-anak sebaiknya tidur malam selama sekitar …|9 jam|3 jam|5 jam",
+"Saat mendarat dari lompatan, lutut sebaiknya …|Ditekuk sedikit|Lurus kaku|Diangkat",
+"Bermain kejar-kejaran melatih gerak …|Berlari|Duduk|Berbaring",
+"Permainan gobak sodor dimainkan secara …|Berkelompok|Sendirian|Berdua saja",
+"Melempar bola kepada teman disebut …|Mengoper|Menendang|Menggiring",
+"Memantul-mantulkan bola basket sambil berjalan disebut …|Menggiring|Menendang|Menyundul",
+"Mendorong tembok dengan kedua tangan termasuk gerak …|Nonlokomotor|Lokomotor|Manipulatif",
+"Jika teman terjatuh saat bermain, sikap kita adalah …|Menolongnya|Menertawakannya|Meninggalkannya",
+"Aba-aba untuk berdiri tegak saat berbaris adalah …|Siap, grak!|Bubar, jalan!|Lencang kanan, grak!",
+"Aba-aba untuk istirahat di tempat saat berbaris adalah …|Istirahat di tempat, grak!|Siap, grak!|Hadap kanan, grak!",
+"Jika kalah dalam permainan, sikap kita adalah …|Menerima dengan lapang dada|Marah-marah|Menangis dan pulang",
+"Mencuci tangan yang benar menggunakan …|Sabun dan air mengalir|Air kotor|Lumpur",
+"Olahraga secara teratur membuat tubuh …|Sehat dan kuat|Lemas|Mudah sakit",
+"Melompat dengan dua kaki ke depan termasuk gerak …|Lokomotor|Nonlokomotor|Manipulatif",
+"Menangkap dan melempar bola melatih kerja sama antara …|Mata dan tangan|Telinga dan hidung|Rambut dan kuku"
+]},
+{id:"jawa",nama:"Bahasa Jawa",ab:"BJ",c:"#8a5a2b",soal:[
+"Tembang Dolanan\nTembang sing biasane ditembangake bocah-bocah nalika dolanan diarani tembang …|Dolanan|Macapat|Campursari",
+"Tembang Dolanan\n\"Gundhul-gundhul pacul-cul, gembelengan …\"\nPethikan iku saka tembang …|Gundhul-Gundhul Pacul|Lir-Ilir|Jaranan",
+"Tembang Dolanan\nIng tembang Gundhul-Gundhul Pacul, bocah kasebut nyunggi …|Wakul|Kendhi|Tas",
+"Tembang Dolanan\n\"Lir-ilir, lir-ilir, tandure wus sumilir …\"\nPethikan iku saka tembang …|Lir-Ilir|Cublak-Cublak Suweng|Menthok-Menthok",
+"Tembang Dolanan\nTembang Lir-Ilir digubah dening …|Sunan Kalijaga|Sunan Ampel|Sunan Giri",
+"Tembang Dolanan\n\"Cublak-cublak suweng, suwenge ting gelenter …\"\nPethikan iku saka tembang …|Cublak-Cublak Suweng|Sluku-Sluku Bathok|Padhang Bulan",
+"Tembang Dolanan\n\"Menthok-menthok tak kandhani, mung lakumu angisin-isini …\"\nKewan sing ana ing tembang iku yaiku …|Menthok|Pitik|Kucing",
+"Tembang Dolanan\n\"Sluku-sluku bathok, bathoke ela-elo …\"\nPethikan iku saka tembang …|Sluku-Sluku Bathok|Gundhul-Gundhul Pacul|Lir-Ilir",
+"Tembang Dolanan\n\"Yo prakanca dolanan ing njaba, padhang bulan padhange kaya rina …\"\nPethikan iku saka tembang …|Padhang Bulan|Jaranan|Menthok-Menthok",
+"Tembang Dolanan\nYen nembang tembang dolanan, swara lan lafale kudu …|Cetha lan bener|Lirih banget|Bengok-bengok",
+"Anggota Awak\nRambut ing basa krama inggil yaiku …|Rikma|Mustaka|Asta",
+"Anggota Awak\nSirah ing basa krama inggil yaiku …|Mustaka|Rikma|Padharan",
+"Anggota Awak\nMata ing basa krama yaiku …|Mripat|Grana|Lathi",
+"Anggota Awak\nSikil ing basa krama inggil yaiku …|Ampeyan|Asta|Jangga",
+"Anggota Awak\nTangan ing basa krama inggil yaiku …|Asta|Ampeyan|Waja",
+"Anggota Awak\nIrung ing basa krama inggil yaiku …|Grana|Lathi|Rikma",
+"Anggota Awak\nUntu ing basa krama inggil yaiku …|Waja|Grana|Mustaka",
+"Anggota Awak\nWeteng ing basa krama inggil yaiku …|Padharan|Jangga|Asta",
+"Anggota Awak\nLambe ing basa krama inggil yaiku …|Lathi|Waja|Mripat",
+"Anggota Awak\n\"Talingan\" ing basa ngoko yaiku …|Kuping|Mata|Irung",
+"Tembung Kriya\nTembung kriya yaiku tembung sing nuduhake …|Pakaryan utawa kegiyatan|Jeneng barang|Werna",
+"Tembung Kriya\nTuladha tembung kriya yaiku …|Mlaku|Meja|Abang",
+"Tembung Kriya\nAdhik … sega ing meja.\nTembung kriya sing trep yaiku …|Mangan|Turu|Adus",
+"Tembung Kriya\nBapak … koran ing teras.\nTembung kriya sing trep yaiku …|Maca|Nyapu|Ngombe",
+"Tembung Kriya\nIbu … sayur ing pawon.\nTembung kriya sing trep yaiku …|Masak|Mlayu|Turu",
+"Tembung Kriya\nAku … ing kamar mandi saben esuk lan sore.\nTembung kriya sing trep yaiku …|Adus|Nulis|Mangan",
+"Tembung Kriya\nMbak Sari … layang nganggo potlot.\nTembung kriya sing trep yaiku …|Nulis|Ngombe|Nendhang",
+"Tembung Kriya\nBudi … bal ing lapangan.\nTembung kriya sing trep yaiku …|Nendhang|Maca|Masak",
+"Tembung Kriya\nAdhik … susu ing gelas.\nTembung kriya sing trep yaiku …|Ngombe|Nyapu|Nulis",
+"Tembung Kriya\nWayah bengi, aku ngantuk banjur …|Turu|Adus|Mlayu",
+"Dongeng Fabel\nDongeng sing paragane kewan diarani dongeng …|Fabel|Legenda|Mite",
+"Dongeng Fabel\nWacanen dongeng iki!\nKancil arep nyabrang kali, nanging ing kali akeh baya. Kancil banjur ngapusi, \"Baya, aku dikongkon Raja ngitung cacahmu. Ayo padha baris!\" Baya-baya banjur baris. Kancil mlumpat ing gegere baya siji-siji karo ngitung. Tekan pinggir kali, Kancil mlayu karo ngguyu.\n\nParagane dongeng iku yaiku …|Kancil lan baya|Kancil lan macan|Baya lan gajah",
+"Dongeng Fabel\nWacanen dongeng iki!\nKancil arep nyabrang kali, nanging ing kali akeh baya. Kancil banjur ngapusi, \"Baya, aku dikongkon Raja ngitung cacahmu. Ayo padha baris!\" Baya-baya banjur baris. Kancil mlumpat ing gegere baya siji-siji karo ngitung. Tekan pinggir kali, Kancil mlayu karo ngguyu.\n\nKancil arep …|Nyabrang kali|Golek panganan|Turu ing alas",
+"Dongeng Fabel\nWacanen dongeng iki!\nKancil arep nyabrang kali, nanging ing kali akeh baya. Kancil banjur ngapusi, \"Baya, aku dikongkon Raja ngitung cacahmu. Ayo padha baris!\" Baya-baya banjur baris. Kancil mlumpat ing gegere baya siji-siji karo ngitung. Tekan pinggir kali, Kancil mlayu karo ngguyu.\n\nKancil mlumpat ing …|Gegere baya|Wit gedhang|Watu gedhe",
+"Dongeng Fabel\nWacanen dongeng iki!\nKancil arep nyabrang kali, nanging ing kali akeh baya. Kancil banjur ngapusi, \"Baya, aku dikongkon Raja ngitung cacahmu. Ayo padha baris!\" Baya-baya banjur baris. Kancil mlumpat ing gegere baya siji-siji karo ngitung. Tekan pinggir kali, Kancil mlayu karo ngguyu.\n\nWatake Kancil ing dongeng iku yaiku …|Pinter nanging seneng ngapusi|Bodho lan kesed|Wedi lan isinan",
+"Dongeng Fabel\nWacanen dongeng iki!\nKancil arep nyabrang kali, nanging ing kali akeh baya. Kancil banjur ngapusi, \"Baya, aku dikongkon Raja ngitung cacahmu. Ayo padha baris!\" Baya-baya banjur baris. Kancil mlumpat ing gegere baya siji-siji karo ngitung. Tekan pinggir kali, Kancil mlayu karo ngguyu.\n\nPesen sing bisa dijupuk saka dongeng iku yaiku …|Kudu ati-ati lan aja gampang percaya|Kudu seneng ngapusi kanca|Aja dolanan ing kali",
+"Dongeng Fabel\nWacanen dongeng iki!\nSemut sregep nglumpukake pangan nalika mangsa ketiga. Walang mung dolanan lan nyanyi saben dina. Nalika mangsa rendheng teka, walang keluwen. Semut banjur menehi pangan marang walang.\n\nSapa sing sregep nglumpukake pangan?|Semut|Walang|Manuk",
+"Dongeng Fabel\nWacanen dongeng iki!\nSemut sregep nglumpukake pangan nalika mangsa ketiga. Walang mung dolanan lan nyanyi saben dina. Nalika mangsa rendheng teka, walang keluwen. Semut banjur menehi pangan marang walang.\n\nNalika mangsa ketiga, walang mung …|Dolanan lan nyanyi|Nyambut gawe|Nglumpukake pangan",
+"Dongeng Fabel\nWacanen dongeng iki!\nSemut sregep nglumpukake pangan nalika mangsa ketiga. Walang mung dolanan lan nyanyi saben dina. Nalika mangsa rendheng teka, walang keluwen. Semut banjur menehi pangan marang walang.\n\nWatake semut ing dongeng iku yaiku …|Sregep lan seneng tetulung|Kesed lan pelit|Sombong lan nesunan",
+"Dongeng Fabel\nWacanen dongeng iki!\nSemut sregep nglumpukake pangan nalika mangsa ketiga. Walang mung dolanan lan nyanyi saben dina. Nalika mangsa rendheng teka, walang keluwen. Semut banjur menehi pangan marang walang.\n\nPesen sing bisa dijupuk saka dongeng iku yaiku …|Aja kesed, kudu sregep nyambut gawe|Dolanan wae saben dina|Aja tetulung marang kanca"
+]},
+{id:"ing",nama:"Bahasa Inggris",ab:"EN",c:"#3b4a6b",soal:[
+"\"Good morning\" diucapkan pada waktu …|Pagi hari|Siang hari|Malam hari",
+"\"Thank you\" artinya …|Terima kasih|Maaf|Selamat tinggal",
+"\"How are you?\" Jawaban yang tepat adalah …|I am fine, thank you.|My name is Rina.|Good night.",
+"\"What is your name?\" Jawaban yang tepat adalah …|My name is Rina.|I am fine.|I am seven.",
+"\"Goodbye\" artinya …|Sampai jumpa|Selamat pagi|Apa kabar",
+"Angka 3 dalam bahasa Inggris adalah …|Three|Two|Five",
+"Angka 5 dalam bahasa Inggris adalah …|Five|Four|Nine",
+"Angka 8 dalam bahasa Inggris adalah …|Eight|Six|Seven",
+"Angka 10 dalam bahasa Inggris adalah …|Ten|One|Twelve",
+"Angka 12 dalam bahasa Inggris adalah …|Twelve|Twenty|Eleven",
+"Angka 15 dalam bahasa Inggris adalah …|Fifteen|Fifty|Five",
+"Angka 20 dalam bahasa Inggris adalah …|Twenty|Twelve|Two",
+"\"Red\" artinya warna …|Merah|Biru|Hijau",
+"Warna langit yang cerah dalam bahasa Inggris adalah …|Blue|Red|Black",
+"\"Yellow\" artinya warna …|Kuning|Putih|Ungu",
+"\"Green\" artinya warna …|Hijau|Kuning|Cokelat",
+"\"Black\" artinya warna …|Hitam|Putih|Merah",
+"\"Father\" artinya …|Ayah|Ibu|Kakak",
+"\"Mother\" artinya …|Ibu|Nenek|Adik",
+"\"Brother\" artinya …|Saudara laki-laki|Saudara perempuan|Paman",
+"\"Sister\" artinya …|Saudara perempuan|Saudara laki-laki|Kakek",
+"\"Grandmother\" artinya …|Nenek|Kakek|Bibi",
+"\"Book\" artinya …|Buku|Tas|Meja",
+"Penghapus dalam bahasa Inggris adalah …|Eraser|Ruler|Pencil",
+"Tas dalam bahasa Inggris adalah …|Bag|Book|Box",
+"Meja dalam bahasa Inggris adalah …|Table|Chair|Door",
+"Kursi dalam bahasa Inggris adalah …|Chair|Table|Window",
+"Mata dalam bahasa Inggris adalah …|Eye|Ear|Nose",
+"Tangan dalam bahasa Inggris adalah …|Hand|Foot|Head",
+"Hidung dalam bahasa Inggris adalah …|Nose|Mouth|Eye",
+"Telinga dalam bahasa Inggris adalah …|Ear|Eye|Hair",
+"\"Cat\" artinya …|Kucing|Anjing|Ayam",
+"\"Bird\" artinya …|Burung|Ikan|Bebek",
+"\"Fish\" artinya …|Ikan|Burung|Kodok",
+"Sapi dalam bahasa Inggris adalah …|Cow|Goat|Horse",
+"\"Stand up, please!\" artinya …|Silakan berdiri!|Silakan duduk!|Silakan menulis!",
+"\"Sit down, please!\" artinya …|Silakan duduk!|Silakan berdiri!|Silakan membaca!",
+"\"Open your book!\" artinya …|Buka bukumu!|Tutup bukumu!|Baca bukumu!",
+"\"Monday\" artinya hari …|Senin|Selasa|Minggu",
+"\"Sunday\" artinya hari …|Minggu|Sabtu|Jumat"
+]}
+];
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const AR=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF ]*/g;
+const fmt=t=>esc(t).replace(AR,m=>`<span class="ar" dir="rtl" lang="ar">${m.trim()}</span>`).replace(/\n(<span class="ar")/g,"$1").replace(/(<\/span>)\n/g,"$1");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Acak pilihan secara tetap (sama setiap dibuka) agar kunci tidak selalu A
+function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function parse(m){return m.soal.map((s,i)=>{const p=s.split("|");const q=p[0];let opts=[p[1],p[2],p[3]].map((t,k)=>({t,ok:k===0}));let h=hash(m.id+i);for(let k=opts.length-1;k>0;k--){h=Math.imul(h^(h>>>13),1103515245)>>>0;const j=h%(k+1);[opts[k],opts[j]]=[opts[j],opts[k]]}return{q,opts,key:opts.findIndex(o=>o.ok)}})}
+MAPEL.forEach(m=>m.items=parse(m));
+
+let mode=store.get("pas2_mode","latihan");
+let st=null;
+const best=store.get("pas2_best",{});
+$("nama").value=store.get("pas2_nama","");
+$("nama").addEventListener("input",e=>store.set("pas2_nama",e.target.value));
+$("acak").checked=store.get("pas2_acak",false);
+$("acak").addEventListener("change",e=>store.set("pas2_acak",e.target.checked));
+
+function setMode(m){mode=m;store.set("pas2_mode",m);$("mLat").setAttribute("aria-pressed",m==="latihan");$("mUji").setAttribute("aria-pressed",m==="ujian");$("modeHint").textContent=m==="latihan"?"Mode Latihan: setelah memilih jawaban, langsung tahu benar atau salah.":"Mode Ujian: jawaban baru diperiksa setelah menekan tombol Selesai, seperti PAS sungguhan."}
+$("mLat").onclick=()=>setMode("latihan");$("mUji").onclick=()=>setMode("ujian");setMode(mode);
+
+function renderShelf(){$("shelf").innerHTML=MAPEL.map((m,i)=>`<button class="book" style="--c:${m.c}" data-i="${i}"><span class="ab">${esc(m.ab)}</span><h3>${esc(m.nama)}</h3><span class="n">${m.items.length} soal pilihan ganda</span>${best[m.id]!=null?`<span class="best">Nilai terbaik: ${best[m.id]}</span>`:`<span class="best">Belum dikerjakan</span>`}</button>`).join("");$("shelf").querySelectorAll(".book").forEach(b=>b.onclick=()=>start(MAPEL[+b.dataset.i]))}
+renderShelf();
+
+function show(id){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+
+function start(m,only){let order=only||m.items.map((_,i)=>i);if($("acak").checked){order=order.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}}st={m,order,cur:0,ans:{}};$("qTitle").textContent=m.nama;show("quiz");draw()}
+
+function draw(){const {m,order,cur,ans}=st;const it=m.items[order[cur]];const a=ans[cur];const done=Object.keys(ans).length;
+$("qCount").textContent=`Dijawab ${done} dari ${order.length}`;$("progBar").style.width=(done/order.length*100)+"%";
+$("qNo").textContent=`Soal nomor ${cur+1}`;$("qText").innerHTML=fmt(it.q);
+const lock=mode==="latihan"&&a!=null;
+$("ans").innerHTML=it.opts.map((o,k)=>{let c="";if(lock){if(k===it.key)c="right";else if(k===a)c="wrong"}else if(k===a)c="sel";return`<button class="${c}" data-k="${k}"><b>${"ABC"[k]}</b><span>${fmt(o.t)}</span></button>`}).join("");
+$("ans").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(mode==="latihan"&&st.ans[st.cur]!=null)return;st.ans[st.cur]=+b.dataset.k;draw();if(mode==="ujian"&&st.cur<st.order.length-1)setTimeout(()=>{st.cur++;draw()},350)});
+$("fb").textContent=lock?(a===it.key?"Hebat, jawabanmu benar!":`Belum tepat. Jawaban yang benar: ${"ABC"[it.key]}${/[\u0600-\u06FF]/.test(it.opts[it.key].t)?"":". "+it.opts[it.key].t}`):"";
+$("fb").style.color=lock?(a===it.key?"var(--green)":"var(--red)"):"";
+$("prev").disabled=cur===0;$("next").disabled=cur===order.length-1;
+$("grid").innerHTML=order.map((qi,i)=>{let c="";if(ans[i]!=null){c=mode==="latihan"?(ans[i]===m.items[qi].key?"r":"w"):"done"}if(i===cur)c+=" cur";return`<button class="${c}" data-i="${i}" aria-label="Soal ${i+1}">${i+1}</button>`}).join("");
+$("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.cur=+b.dataset.i;draw()})}
+
+$("prev").onclick=()=>{if(st.cur>0){st.cur--;draw()}};
+$("next").onclick=()=>{if(st.cur<st.order.length-1){st.cur++;draw()}};
+document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hide")||!$("modal").classList.contains("hide")||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();const k="abc".indexOf(e.key.toLowerCase());if(k>=0){const b=$("ans").querySelectorAll("button")[k];if(b)b.click()}});
+
+function ask(text,yes){$("mText").textContent=text;$("modal").classList.remove("hide");$("mYes").onclick=()=>{$("modal").classList.add("hide");yes()};$("mNo").onclick=()=>$("modal").classList.add("hide")}
+$("keluar").onclick=()=>ask("Keluar dari soal ini? Jawaban yang sudah dikerjakan akan hilang.",()=>{stopSpeak();renderShelf();show("home")});
+$("selesai").onclick=()=>{const left=st.order.length-Object.keys(st.ans).length;ask(left?`Masih ada ${left} soal yang belum dijawab. Tetap selesai?`:"Semua soal sudah dijawab. Lihat nilai sekarang?",finish)};
+
+function finish(){stopSpeak();const {m,order,ans}=st;let benar=0;const wrong=[];
+const rows=order.map((qi,i)=>{const it=m.items[qi];const a=ans[i];const ok=a===it.key;if(ok)benar++;else wrong.push(qi);
+return`<div class="${ok?"":"x"}"><div class="q">${i+1}. ${fmt(it.q)}</div><small>${a==null?"Tidak dijawab":"Jawabanmu: "+"ABC"[a]+". "+fmt(it.opts[a].t)} ${ok?"✓":"· Kunci: "+"ABC"[it.key]+". "+fmt(it.opts[it.key].t)}</small></div>`}).join("");
+const nilai=Math.round(benar/order.length*100);
+if(order.length===m.items.length&&(best[m.id]==null||nilai>best[m.id])){best[m.id]=nilai;store.set("pas2_best",best)}
+const nama=$("nama").value.trim();
+$("rNilai").textContent=nilai;$("result").style.setProperty("--c",m.c);
+$("rMsg").textContent=(nilai>=90?"Luar biasa":nilai>=75?"Bagus sekali":nilai>=60?"Sudah baik, ayo terus belajar":"Tetap semangat, coba lagi ya")+(nama?", "+nama+"!":"!");
+$("rInfo").textContent=`${m.nama}: benar ${benar}, salah ${order.length-benar} dari ${order.length} soal.`;
+$("rev").innerHTML=rows;st.wrong=wrong;$("ulangSalah").classList.toggle("hide",!wrong.length);show("result")}
+$("ulang").onclick=()=>start(st.m);
+$("ulangSalah").onclick=()=>start(st.m,st.wrong);
+$("pulang").onclick=()=>{renderShelf();show("home")};
+
+// Bacakan soal (membantu anak yang belum lancar membaca)
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+$("baca").onclick=()=>{try{stopSpeak();const it=st.m.items[st.order[st.cur]];const sp=t=>t.replace(AR," (bacaan Arab) ");const txt=sp(it.q).replace(/…/g," titik titik ")+". "+it.opts.map((o,k)=>"ABC"[k]+". "+sp(o.t)).join(". ");const u=new SpeechSynthesisUtterance(txt);u.lang=st.m.id==="ing"?"id-ID":"id-ID";u.rate=.9;speechSynthesis.speak(u)}catch(e){$("fb").textContent="Perangkat ini belum bisa membacakan soal."}};
+}
+</script>
+<script>
+{
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+let ev=null;const b=document.getElementById("pasang");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.classList.remove("hide")});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.classList.add("hide")};
+window.addEventListener("appinstalled",()=>b.classList.add("hide"));
+}
+</script>
+</body>
+</html>

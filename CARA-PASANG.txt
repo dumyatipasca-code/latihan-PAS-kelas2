@@ -1,0 +1,23 @@
+CARA MEMASANG APLIKASI "LATIHAN PAS KELAS 2" (PWA)
+
+A. Unggah ke GitHub Pages (sekali saja)
+1. Buka github.com, buat repository baru, misalnya: latihan-pas-kelas2 (Public).
+2. Klik "Add file" > "Upload files", lalu unggah SEMUA isi folder ini:
+   index.html, manifest.json, sw.js, dan folder icons (beserta isinya).
+3. Klik Settings > Pages. Pada "Branch" pilih main, folder / (root), klik Save.
+4. Tunggu 1-2 menit. Alamatnya akan menjadi:
+   https://NAMA-AKUN-GITHUB.github.io/latihan-pas-kelas2/
+
+B. Memasang di perangkat
+- HP Android (Chrome): buka alamat di atas > tombol "Pasang aplikasi" di halaman,
+  atau menu titik tiga > "Tambahkan ke layar utama" / "Instal aplikasi".
+- iPhone / iPad (Safari): buka alamat > tombol Bagikan > "Tambah ke Layar Utama".
+- Tablet Android: sama seperti HP Android.
+- Laptop (Chrome atau Edge): buka alamat > ikon "Instal" di ujung kanan kolom alamat,
+  atau tombol "Pasang aplikasi" di halaman.
+
+C. Catatan
+- Setelah dibuka sekali dengan internet, aplikasi bisa dipakai tanpa internet.
+- Jika soal diperbarui (index.html diganti), buka aplikasi saat ada internet,
+  lalu tutup dan buka lagi agar versi baru tampil.
+- Nilai terbaik tersimpan di masing-masing perangkat.
