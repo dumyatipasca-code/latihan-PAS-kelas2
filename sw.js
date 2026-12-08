@@ -1,5 +1,5 @@
 // Service worker: simpan aplikasi agar bisa dibuka tanpa internet
-const CACHE = "pas-kelas2-v5";
+const CACHE = "pas-kelas2-v6";
 const FILES = ["./", "./index.html", "./manifest.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

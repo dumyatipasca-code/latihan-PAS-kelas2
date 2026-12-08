@@ -38,22 +38,76 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .top .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
 .top h1{font-size:clamp(30px,5vw,46px);font-weight:800;text-wrap:balance}
 .top p{margin:4px 0 0;font-weight:700}
-.namebox label{display:block;font-weight:800;font-size:14px}
-.namebox input{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:3px solid #1f2340;width:min(260px,80vw);background:#fff;color:#1f2340}
 </style>
 <header class="top">
   <div class="wrap">
     <div>
       <h1>Latihan Soal PAS Ganjil<br>Kelas 2 SD</h1>
-      <p>8 mata pelajaran · 315 soal · pilih mapel lalu kerjakan</p>
+      <p>8 mata pelajaran · 315 soal · rekap perkembangan belajar</p>
     </div>
-    <div class="namebox">
-      <button id="pasang" class="hide" style="font:800 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:3px solid #1f2340;background:#2f5bea;color:#fff;margin-bottom:10px;cursor:pointer">Pasang aplikasi</button>
-      <label for="nama">Nama anak</label>
-      <input id="nama" placeholder="Tulis nama di sini" autocomplete="off">
+    <button id="pasang" class="hide" style="font:800 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:3px solid #1f2340;background:#2f5bea;color:#fff;margin-bottom:10px;cursor:pointer">Pasang aplikasi</button>
+    <div class="userbox hide" id="userbox">
+      <div class="halo" id="halo"></div>
+      <div class="ub">
+        <button class="hb" id="btnRekap">Rekap nilai</button>
+        <button class="hb ghost" id="btnKeluar">Ganti pengguna</button>
+      </div>
     </div>
   </div>
 </header>
+
+<style>
+#login{padding:28px 0 44px}
+#login h2{font-size:clamp(26px,4vw,34px);font-weight:800;margin-bottom:6px}
+#login .sub{margin:0 0 20px;color:var(--soft);font-weight:700}
+.users{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:16px}
+.ucard{border:3px solid #1f2340;border-radius:20px;background:var(--paper);padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:5px 5px 0 #1f2340;min-height:150px;justify-content:center}
+.ucard .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 30px "Baloo 2",sans-serif;border:3px solid #1f2340}
+.ucard b{font:800 20px "Baloo 2",sans-serif;text-align:center}
+.ucard.add{border-style:dashed;box-shadow:none;color:var(--soft)}
+.ucard.add .av{background:var(--line);color:var(--ink)}
+.panel{max-width:420px;background:var(--paper);border:3px solid #1f2340;border-radius:22px;padding:22px;margin-top:6px}
+.panel h3{font-size:24px;margin-bottom:12px}
+.dots{display:flex;gap:14px;justify-content:center;margin:8px 0 16px}
+.dots i{width:22px;height:22px;border-radius:50%;border:3px solid #1f2340;background:var(--paper)}
+.dots i.on{background:var(--blue);border-color:var(--blue)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{min-height:60px;border-radius:16px;border:3px solid #1f2340;background:var(--paper);font:800 26px "Baloo 2",sans-serif}
+.pad button.sm{font:800 16px Nunito,sans-serif}
+.err{color:var(--red);font-weight:800;min-height:26px;text-align:center;margin:10px 0 0}
+.panel label{display:block;font-weight:800;margin:10px 0 4px}
+.panel input{width:100%;font:inherit;font-size:18px;padding:11px 14px;border-radius:12px;border:3px solid #1f2340;background:#fff;color:#1f2340}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.link{background:none;border:0;color:var(--blue);font-weight:800;text-decoration:underline;min-height:44px;padding:0 4px}
+.userbox{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.halo{font:800 22px "Baloo 2",sans-serif}
+.ub{display:flex;gap:8px;flex-wrap:wrap}
+.hb{font:800 15px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:3px solid #1f2340;background:#1f2340;color:#fff}
+.hb.ghost{background:#fff;color:#1f2340}
+</style>
+<section id="login" class="wrap hide">
+  <div id="pilihUser">
+    <h2>Siapa yang mau belajar?</h2>
+    <p class="sub">Ketuk namamu, lalu masukkan PIN 4 angka.</p>
+    <div class="users" id="users"></div>
+  </div>
+  <div id="pinBox" class="panel hide">
+    <h3 id="pinName"></h3>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <p class="err" id="pinErr" aria-live="polite"></p>
+    <div class="row2" style="justify-content:space-between"><button class="link" id="batalPin">‹ Kembali</button><button class="link" id="lupa">Lupa PIN?</button></div>
+  </div>
+  <form id="addForm" class="panel hide" autocomplete="off">
+    <h3 id="addTitle">Tambah anak</h3>
+    <div id="fNamaWrap"><label for="fNama">Nama panggilan</label><input id="fNama" maxlength="20" placeholder="Contoh: Aisyah"></div>
+    <div id="fGateWrap" class="hide"><label for="fGate" id="fGateL"></label><input id="fGate" inputmode="numeric" maxlength="3"></div>
+    <label for="fPin">PIN 4 angka</label><input id="fPin" inputmode="numeric" maxlength="4" type="password" placeholder="••••">
+    <label for="fPin2">Ulangi PIN</label><input id="fPin2" inputmode="numeric" maxlength="4" type="password" placeholder="••••">
+    <p class="err" id="addErr" aria-live="polite"></p>
+    <div class="row2"><button class="btn pri" type="submit" id="addSave">Simpan</button><button class="btn" type="button" id="addBatal">Batal</button></div>
+  </form>
+</section>
 
 <style>
 #home{padding:26px 0 40px}
@@ -186,6 +240,47 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   </div>
   <h3 class="bal" style="font-size:24px;margin-top:26px">Pembahasan jawaban</h3>
   <div class="rev" id="rev"></div>
+</section>
+
+<style>
+#rekap{padding:24px 0 44px}
+.rhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rhead h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--paper);border:3px solid #1f2340;border-radius:18px;padding:14px 16px}
+.tile b{display:block;font:800 clamp(30px,5vw,40px) "Baloo 2",sans-serif;line-height:1.1}
+.tile span{font-weight:700;color:var(--soft);font-size:15px}
+.sec{margin:26px 0 10px;font-size:24px;font-weight:800}
+.note{color:var(--soft);font-weight:700;font-size:15px;margin:-4px 0 12px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--paper);border:2px solid var(--line);border-left:10px solid var(--c);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.mrow h4{margin:0;font:800 18px "Baloo 2",sans-serif}
+.mrow small{display:block;color:var(--soft);font-weight:700;font-size:14px}
+.spark{height:44px;width:100%}
+.spark svg{width:100%;height:100%;overflow:visible}
+.mval{text-align:right;white-space:nowrap}
+.mval b{font:800 26px "Baloo 2",sans-serif}
+.tr{font-weight:800;font-size:14px;white-space:nowrap}
+.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--soft)}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.2fr) 52px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.brow .bn{font-weight:700;font-size:15px}
+.brow .bn small{display:block;color:var(--soft);font-size:13px}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.brow .pct{text-align:right;font-weight:800;white-space:nowrap}
+.hist{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden}
+.hist th,.hist td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.hist th{background:var(--line);font-weight:800}
+.hist td.n{text-align:right;font-weight:800;white-space:nowrap}
+.empty{background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;font-weight:700;color:var(--soft)}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr) auto}.mrow .spark{grid-column:1/-1;order:3}}
+</style>
+<section id="rekap" class="wrap hide">
+  <div class="rhead">
+    <h2 id="rkTitle">Perkembangan belajar</h2>
+    <button class="btn" id="rkBack">‹ Kembali ke mapel</button>
+  </div>
+  <div id="rkBody"></div>
+  <div class="row2" style="margin-top:26px"><button class="btn" id="rkHapus">Hapus riwayat</button><button class="btn" id="rkProfil">Hapus profil ini</button></div>
 </section>
 
 <style>
@@ -565,9 +660,6 @@ function blank(it){return it.t==="pgk"?[]:it.t==="bs"?it.items.map(()=>null):it.
 
 let mode=store.get("pas2_mode","latihan");
 let st=null;
-const best=store.get("pas2_best",{});
-$("nama").value=store.get("pas2_nama","");
-$("nama").addEventListener("input",e=>store.set("pas2_nama",e.target.value));
 $("acak").checked=store.get("pas2_acak",false);
 $("acak").addEventListener("change",e=>store.set("pas2_acak",e.target.checked));
 
@@ -575,10 +667,9 @@ function setMode(m){mode=m;store.set("pas2_mode",m);$("mLat").setAttribute("aria
 $("mLat").onclick=()=>setMode("latihan");$("mUji").onclick=()=>setMode("ujian");setMode(mode);
 
 function jenisInfo(m){const c={};m.items.forEach(it=>c[it.t]=(c[it.t]||0)+1);return Object.keys(c).length===1?`${m.items.length} soal pilihan ganda`:`${m.items.length} soal · PG, PG kompleks, benar-salah, mencocokkan`}
-function renderShelf(){$("shelf").innerHTML=MAPEL.map((m,i)=>`<button class="book" style="--c:${m.c}" data-i="${i}"><span class="ab">${esc(m.ab)}</span><h3>${esc(m.nama)}</h3><span class="n">${jenisInfo(m)}</span>${best[m.id]!=null?`<span class="best">Nilai terbaik: ${best[m.id]}</span>`:`<span class="best">Belum dikerjakan</span>`}</button>`).join("");$("shelf").querySelectorAll(".book").forEach(b=>b.onclick=()=>start(MAPEL[+b.dataset.i]))}
-renderShelf();
+function renderShelf(){$("shelf").innerHTML=MAPEL.map((m,i)=>`<button class="book" style="--c:${m.c}" data-i="${i}"><span class="ab">${esc(m.ab)}</span><h3>${esc(m.nama)}</h3><span class="n">${jenisInfo(m)}</span>${bestOf(m.id)!=null?`<span class="best">Nilai terbaik: ${bestOf(m.id)}</span>`:`<span class="best">Belum dikerjakan</span>`}</button>`).join("");$("shelf").querySelectorAll(".book").forEach(b=>b.onclick=()=>start(MAPEL[+b.dataset.i]))}
 
-function show(id){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function show(id){["login","home","quiz","result","rekap"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
 
 function start(m,only){let order=only||m.items.map((_,i)=>i);if($("acak").checked){order=order.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}}st={m,order,cur:0,ans:{},chk:{}};$("qTitle").textContent=m.nama;show("quiz");draw()}
 
@@ -631,8 +722,9 @@ const rows=order.map((qi,i)=>{const it=m.items[qi];const sc=score(it,ans[i]);tot
 const part=it.t!=="pg"&&sc>0&&sc<1?` <small style="display:inline">(skor sebagian ${Math.round(sc*100)}%)</small>`:"";
 return`<div class="${sc===1?"":"x"}"><div class="q">${i+1}. ${fmt(it.q)}${part}</div><small>${reviewText(it,ans[i])}</small></div>`}).join("");
 const nilai=Math.round(total/order.length*100);
-if(order.length===m.items.length&&(best[m.id]==null||nilai>best[m.id])){best[m.id]=nilai;store.set("pas2_best",best)}
-const nama=$("nama").value.trim();
+const bab={};order.forEach((qi,i)=>{const it=m.items[qi];const b=babOf(m,it);if(!b)return;bab[b]=bab[b]||[0,0];bab[b][0]+=score(it,ans[i]);bab[b][1]++});
+if(me)addHist({t:Date.now(),m:m.id,mode,n:order.length,tot:m.items.length,nilai,full,bab});
+const nama=me?me.nama:"";
 $("rNilai").textContent=nilai;$("result").style.setProperty("--c",m.c);
 $("rMsg").textContent=(nilai>=90?"Luar biasa":nilai>=75?"Bagus sekali":nilai>=60?"Sudah baik, ayo terus belajar":"Tetap semangat, coba lagi ya")+(nama?", "+nama+"!":"!");
 $("rInfo").textContent=`${m.nama}: benar semua ${full} soal, belum tepat ${order.length-full} dari ${order.length} soal.`;
@@ -649,6 +741,82 @@ else if(it.t==="pgk")txt+="Pilih semua yang benar. "+it.opts.map(o=>sp(o)).join(
 else if(it.t==="bs")txt+="Benar atau salah. "+it.items.map((x,k)=>(k+1)+". "+sp(x[0])).join(". ");
 else txt+="Pasangkan. "+it.L.map(l=>sp(l)).join(". ")+". Pilihannya: "+it.R.map(r=>sp(r.t)).join(". ");
 const u=new SpeechSynthesisUtterance(txt);u.lang="id-ID";u.rate=.9;speechSynthesis.speak(u)}catch(e){$("fb").textContent="Perangkat ini belum bisa membacakan soal."}};
+// ===== Pengguna (login nama + PIN) & rekap perkembangan, disimpan di perangkat =====
+const COLORS=["#2f5bea","#e8483b","#1f9d55","#b03ea8","#f08a24","#0f9aa8"];
+let me=null;
+const getUsers=()=>store.get("pas2_users",[]);
+const setUsers=u=>store.set("pas2_users",u);
+const hist=()=>me?store.get("pas2_hist_"+me.id,[]):[];
+function addHist(r){const h=hist();h.push(r);while(h.length>400)h.shift();store.set("pas2_hist_"+me.id,h)}
+function bestOf(mid){const m=MAPEL.find(x=>x.id===mid);let b=null;hist().forEach(r=>{if(r.m===mid&&r.n===m.items.length&&(b==null||r.nilai>b))b=r.nilai});return b}
+function babOf(m,it){const l=it.q.split("\n")[0];return(l.startsWith("Bab ")||m.id==="jawa")&&it.q.includes("\n")?l:""}
+const fmtTgl=t=>{const d=new Date(t);return d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})};
+
+function showLogin(){me=null;store.set("pas2_me",null);$("userbox").classList.add("hide");renderUsers();show("login")}
+function renderUsers(){const us=getUsers();$("pinBox").classList.add("hide");$("addForm").classList.add("hide");$("pilihUser").classList.remove("hide");
+if(!us.length){openAdd("new");return}
+$("users").innerHTML=us.map((u,i)=>`<button class="ucard" style="--c:${COLORS[i%COLORS.length]}" data-id="${esc(u.id)}"><span class="av">${esc(u.nama.charAt(0).toUpperCase())}</span><b>${esc(u.nama)}</b></button>`).join("")+`<button class="ucard add" id="addUser"><span class="av">+</span><b>Tambah anak</b></button>`;
+$("users").querySelectorAll(".ucard[data-id]").forEach(b=>b.onclick=()=>openPin(us.find(u=>u.id===b.dataset.id)));
+$("addUser").onclick=()=>openAdd("new")}
+
+let pinUser=null,pinVal="";
+function openPin(u){pinUser=u;pinVal="";$("pilihUser").classList.add("hide");$("pinBox").classList.remove("hide");$("pinName").textContent="Halo, "+u.nama+"! Masukkan PIN";$("pinErr").textContent="";drawDots()}
+function drawDots(){$("dots").querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k<pinVal.length))}
+$("pad").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")+`<button type="button" class="sm" data-n="c">Hapus</button><button type="button" data-n="0">0</button><button type="button" class="sm" data-n="b">⌫</button>`;
+$("pad").querySelectorAll("button").forEach(b=>b.onclick=()=>pinKey(b.dataset.n));
+function pinKey(n){$("pinErr").textContent="";if(n==="c")pinVal="";else if(n==="b")pinVal=pinVal.slice(0,-1);else if(pinVal.length<4)pinVal+=n;drawDots();
+if(pinVal.length===4){if(pinVal===pinUser.pin){login(pinUser)}else{$("pinErr").textContent="PIN salah, coba lagi ya.";pinVal="";setTimeout(drawDots,250)}}}
+document.addEventListener("keydown",e=>{if($("pinBox").classList.contains("hide")||$("login").classList.contains("hide"))return;if(/^[0-9]$/.test(e.key))pinKey(e.key);if(e.key==="Backspace")pinKey("b")});
+$("batalPin").onclick=renderUsers;
+
+let addMode="new",gateAns=0;
+function openAdd(mdx){addMode=mdx;$("pilihUser").classList.add("hide");$("pinBox").classList.add("hide");$("addForm").classList.remove("hide");$("addErr").textContent="";
+["fNama","fGate","fPin","fPin2"].forEach(id=>$(id).value="");
+const reset=mdx==="reset";$("fNamaWrap").classList.toggle("hide",reset);$("fGateWrap").classList.toggle("hide",!reset);
+$("addTitle").textContent=reset?"Atur PIN baru untuk "+pinUser.nama:(getUsers().length?"Tambah anak":"Selamat datang! Buat profil anak dulu");
+$("addBatal").classList.toggle("hide",!getUsers().length);
+if(reset){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);gateAns=a*b;$("fGateL").textContent=`Untuk Ayah/Bunda: berapa ${a} × ${b}?`}
+setTimeout(()=>$(reset?"fGate":"fNama").focus(),50)}
+$("lupa").onclick=()=>openAdd("reset");
+$("addBatal").onclick=renderUsers;
+$("addForm").addEventListener("submit",e=>{e.preventDefault();const p1=$("fPin").value.trim(),p2=$("fPin2").value.trim();
+if(addMode==="reset"&&+$("fGate").value!==gateAns){$("addErr").textContent="Jawaban pertanyaan belum tepat.";return}
+const nama=$("fNama").value.trim();if(addMode==="new"&&!nama){$("addErr").textContent="Nama belum diisi.";return}
+if(!/^\d{4}$/.test(p1)){$("addErr").textContent="PIN harus 4 angka.";return}
+if(p1!==p2){$("addErr").textContent="PIN yang diulang tidak sama.";return}
+const us=getUsers();
+if(addMode==="reset"){const u=us.find(x=>x.id===pinUser.id);u.pin=p1;setUsers(us);login(u);return}
+if(us.some(u=>u.nama.toLowerCase()===nama.toLowerCase())){$("addErr").textContent="Nama ini sudah ada.";return}
+const u={id:"u"+Date.now().toString(36),nama,pin:p1};us.push(u);setUsers(us);login(u)});
+
+function login(u){me=u;store.set("pas2_me",u.id);$("halo").textContent="Halo, "+u.nama+"!";$("userbox").classList.remove("hide");renderShelf();show("home")}
+$("btnKeluar").onclick=showLogin;
+$("btnRekap").onclick=()=>{if(st&&!$("quiz").classList.contains("hide")){ask("Tinggalkan soal yang sedang dikerjakan dan buka rekap nilai?",()=>{stopSpeak();renderRekap()});return}renderRekap()};
+$("rkBack").onclick=()=>{renderShelf();show("home")};
+
+function spark(vals,c){const n=vals.length;if(n<2)return"";const W=200,H=44,x=i=>6+i*(W-12)/(n-1),y=v=>H-4-(v/100)*(H-8);
+const pts=vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(75)}" y2="${y(75)}" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${c}"/>`).join("")}</svg>`}
+
+function renderRekap(){const h=hist();$("rkTitle").textContent="Perkembangan belajar "+me.nama;
+if(!h.length){$("rkBody").innerHTML=`<div class="empty">Belum ada latihan yang dikerjakan.<br>Ayo pilih mapel dan mulai berlatih!</div>`;show("rekap");return}
+const full=h.filter(r=>r.n===r.tot);const avg=full.length?Math.round(full.reduce((s,r)=>s+r.nilai,0)/full.length):null;
+const days=new Set(h.map(r=>new Date(r.t).toDateString())).size;
+let html=`<div class="tiles"><div class="tile"><b>${h.length}</b><span>kali latihan</span></div><div class="tile"><b>${days}</b><span>hari belajar</span></div><div class="tile"><b>${avg??"–"}</b><span>rata-rata nilai</span></div><div class="tile"><b>${new Set(h.map(r=>r.m)).size}/${MAPEL.length}</b><span>mapel sudah dicoba</span></div></div>`;
+html+=`<h3 class="sec">Nilai tiap mapel</h3><p class="note">Garis menunjukkan nilai dari latihan pertama sampai terakhir. Garis putus-putus = nilai 75.</p>`;
+MAPEL.forEach(m=>{const rs=h.filter(r=>r.m===m.id&&r.n===r.tot);if(!rs.length){html+=`<div class="mrow" style="--c:${m.c}"><div><h4>${esc(m.nama)}</h4><small>Belum dikerjakan lengkap</small></div><div></div><div class="mval"><b>–</b></div></div>`;return}
+const vals=rs.slice(-10).map(r=>r.nilai);const last=vals[vals.length-1],first=rs[0].nilai,bst=Math.max(...rs.map(r=>r.nilai));const d=last-first;
+const tr=rs.length<2?`<span class="tr flat">Latihan pertama</span>`:d>0?`<span class="tr up">▲ naik ${d} poin</span>`:d<0?`<span class="tr down">▼ turun ${-d} poin</span>`:`<span class="tr flat">tetap</span>`;
+html+=`<div class="mrow" style="--c:${m.c}"><div><h4>${esc(m.nama)}</h4><small>${rs.length}× dikerjakan · terbaik ${bst}</small>${tr}</div><div class="spark">${spark(vals,m.c)}</div><div class="mval"><small>terakhir</small><b>${last}</b></div></div>`});
+const agg={};h.forEach(r=>{Object.entries(r.bab||{}).forEach(([b,[s,c]])=>{const k=r.m+"|"+b;agg[k]=agg[k]||[0,0];agg[k][0]+=s;agg[k][1]+=c})});
+const babs=Object.entries(agg).map(([k,[s,c]])=>{const [mid,b]=k.split("|");return{m:MAPEL.find(x=>x.id===mid),b,p:Math.round(s/c*100)}}).filter(x=>x.m).sort((a,b)=>a.p-b.p);
+if(babs.length){html+=`<h3 class="sec">Ketepatan per bab</h3><p class="note">Diurutkan dari yang paling perlu diulang. Di bawah 60% sebaiknya dipelajari lagi.</p><div>`+babs.map(x=>{const col=x.p>=80?"var(--green)":x.p>=60?"var(--yellow)":"var(--red)";return`<div class="brow"><div class="bn">${esc(x.b.replace(/^Bab (\d+) · /,"Bab $1: "))}<small>${esc(x.m.nama)}</small></div><div class="bar"><i style="width:${x.p}%;background:${col}"></i></div><div class="pct">${x.p}%</div></div>`}).join("")+`</div>`}
+html+=`<h3 class="sec">Riwayat latihan</h3><table class="hist"><thead><tr><th>Waktu</th><th>Mapel</th><th>Jenis</th><th style="text-align:right">Nilai</th></tr></thead><tbody>`+h.slice().reverse().slice(0,30).map(r=>{const m=MAPEL.find(x=>x.id===r.m);return`<tr><td>${esc(fmtTgl(r.t))}</td><td>${esc(m?m.nama:r.m)}</td><td>${r.n===r.tot?(r.mode==="ujian"?"Ujian":"Latihan"):"Ulang "+r.n+" soal salah"}</td><td class="n">${r.nilai}</td></tr>`}).join("")+`</tbody></table>`;
+$("rkBody").innerHTML=html;show("rekap")}
+$("rkHapus").onclick=()=>ask(`Hapus semua riwayat nilai ${me.nama}? Rekap akan kosong lagi.`,()=>{store.set("pas2_hist_"+me.id,[]);renderRekap()});
+$("rkProfil").onclick=()=>ask(`Hapus profil ${me.nama} beserta semua nilainya?`,()=>{try{localStorage.removeItem("pas2_hist_"+me.id)}catch(e){}setUsers(getUsers().filter(u=>u.id!==me.id));showLogin()});
+
+{const id=store.get("pas2_me",null);const u=getUsers().find(x=>x.id===id);if(u)login(u);else showLogin()}
 }
 </script>
 <script>
