@@ -110,6 +110,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .ans button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
 .ans button.right{background:var(--green);color:#fff;border-color:var(--green)}
 .ans button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.qtype{display:inline-block;margin-top:6px;font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:#e5ecff;color:#1f2340}
+.qtype[data-t=pgk]{background:#ffe3c2}.qtype[data-t=bs]{background:#d9f3e3}.qtype[data-t=cocok]{background:#f3dcf1}
+.ans button.chk b{border-radius:8px;background:var(--paper);border:3px solid var(--ink);color:inherit}
+.ans button.chk.sel b,.ans button.chk.right b,.ans button.chk.wrong b{background:#fff;color:#1f2340}
+.ans button.miss{border:3px dashed var(--green);box-shadow:inset 0 0 0 3px var(--green)}
+.bs{display:grid;gap:12px}
+.bsr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.bsr>span{flex:1 1 220px;font-weight:700;font-size:18px}
+.bsr>div{display:flex;flex-wrap:wrap;gap:8px}
+.ans .bsr button{min-height:48px;padding:8px 14px;font-size:16px;border-width:3px;border-radius:12px;display:block}
+.bsr.cc{flex-direction:column;align-items:stretch}.bsr.cc>span{flex:none}
+.lt{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#1f2340;font-family:"Baloo 2",sans-serif;margin-right:4px}
+#periksa{justify-self:start;margin-top:4px}
 .fb{min-height:30px;font-weight:800;margin-top:12px;font-size:19px}
 .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
 .grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
@@ -131,6 +144,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   <div class="prog"><i id="progBar"></i></div>
   <div class="card">
     <div class="qno" id="qNo"></div>
+    <div class="qtype" id="qType"></div>
     <div class="qtext" id="qText"></div>
     <div class="ans" id="ans"></div>
     <div class="fb" id="fb" aria-live="polite"></div>
@@ -276,46 +290,46 @@ const MAPEL=[
 "Hari Kemerdekaan Indonesia diperingati setiap tanggal …|17 Agustus|1 Juni|2 Mei"
 ]},
 {id:"bindo",nama:"Bahasa Indonesia",ab:"BI",c:"#2f5bea",soal:[
-"Huruf vokal adalah …|a, i, u, e, o|b, c, d, f, g|k, l, m, n, p",
-"Kata \"buku\" terdiri dari … suku kata.|2|3|4",
-"Pemenggalan suku kata \"sepatu\" yang benar adalah …|se-pa-tu|sep-a-tu|sepa-tu",
-"Huruf kapital digunakan pada …|Awal kalimat|Tengah kata|Akhir kalimat",
-"Kalimat berita diakhiri dengan tanda …|Titik (.)|Tanya (?)|Seru (!)",
-"Kalimat tanya diakhiri dengan tanda …|Tanya (?)|Titik (.)|Koma (,)",
-"Kalimat perintah biasanya diakhiri dengan tanda …|Seru (!)|Koma (,)|Tanya (?)",
-"Penulisan kalimat yang benar adalah …|Budi pergi ke pasar.|budi pergi ke pasar.|budi Pergi ke pasar",
-"Kata tanya untuk menanyakan tempat adalah …|Di mana|Kapan|Siapa",
-"Kata tanya untuk menanyakan waktu adalah …|Kapan|Di mana|Apa",
-"Kata tanya untuk menanyakan orang adalah …|Siapa|Berapa|Mengapa",
-"Lawan kata \"besar\" adalah …|Kecil|Gemuk|Luas",
-"Lawan kata \"tinggi\" adalah …|Pendek|Panjang|Besar",
-"Persamaan kata \"pandai\" adalah …|Pintar|Malas|Bodoh",
-"Persamaan kata \"senang\" adalah …|Gembira|Sedih|Marah",
-"Kata yang menunjukkan sifat adalah …|Rajin|Lari|Meja",
-"Ketika diberi hadiah oleh teman, kita mengucapkan …|Terima kasih|Maaf|Permisi",
-"Ketika berbuat salah, kita mengucapkan …|Maaf|Terima kasih|Selamat",
-"Ketika meminta bantuan, kita mengucapkan kata …|Tolong|Maaf|Selamat",
-P1+"Siapa yang bangun pagi-pagi?|Dayu|Ibu|Ayah",
-P1+"Dayu sarapan bersama …|Ibu|Ayah|Kakak",
-P1+"Setelah sarapan, Dayu …|Berangkat ke sekolah|Tidur lagi|Bermain di rumah",
-P2+"Rani pergi ke kebun bersama …|Ayah|Ibu|Adik",
-P2+"Rani pergi ke kebun pada hari …|Minggu|Senin|Sabtu",
-P2+"Buah apa yang dipetik Rani?|Mangga|Jeruk|Rambutan",
-"Alat yang digunakan untuk menulis adalah …|Pensil|Penggaris|Tas",
-"Ibu memasak di …|Dapur|Kamar mandi|Teras",
-"Urutan kegiatan pagi yang benar adalah …|Bangun tidur – mandi – sarapan – berangkat sekolah|Sarapan – bangun tidur – mandi – berangkat sekolah|Berangkat sekolah – mandi – bangun tidur – sarapan",
-"Huruf awal kata \"kucing\" adalah …|k|c|g",
-"Susunan huruf \"u – k – u – b\" yang benar menjadi kata …|buku|kubu|ubuk",
-"Kalimat yang susunannya benar adalah …|Adik minum susu.|Susu adik minum.|Minum adik susu.",
-"Contoh permainan tradisional adalah …|Congklak|Game di ponsel|Robot mainan",
-"Karya sastra berupa kata-kata indah yang disusun dalam bait disebut …|Puisi|Dongeng|Surat",
-"Ketika membaca puisi di depan kelas, suara kita harus …|Jelas dan lantang|Pelan sekali|Sambil berbisik",
-"Sebelum makan, kita harus … tangan.|Mencuci|Mengotori|Memukul",
-"Contoh kata ulang adalah …|Rumah-rumah|Rumah|Merumah",
-"Huruf yang hilang pada kata \"s _ k o l a h\" adalah …|e|a|i",
-"Nama hari sesudah Senin adalah …|Selasa|Rabu|Minggu",
-"Dalam satu minggu ada … hari.|7|5|10",
-"Contoh kalimat ajakan adalah …|Ayo, kita bermain bersama!|Adik sedang tidur.|Di mana bukumu?"
+"Bab 1 · Mengenal Perasaan\nBacalah cerita berikut!\nSiti mendapat nilai seratus. Ia tersenyum lebar, lalu segera memeluk ibunya.\n\nPerasaan Siti dalam cerita itu adalah …|Senang|Sedih|Takut",
+"Bab 1 · Mengenal Perasaan\nBacalah cerita berikut!\nKucing Beni hilang sejak pagi. Beni duduk diam di teras. Matanya berkaca-kaca.\n\nPerasaan Beni dalam cerita itu adalah …|Sedih|Gembira|Marah",
+"Bab 1 · Mengenal Perasaan\nBacalah puisi berikut!\nIbu\nIbu, kau bangun paling pagi\nMenyiapkan sarapan untukku\nTerima kasih, Ibu\nAku sayang padamu\n\nPerasaan anak dalam puisi itu kepada ibunya adalah …|Sayang dan berterima kasih|Kesal dan marah|Takut dan cemas",
+"Bab 1 · Mengenal Perasaan\nBacalah puisi berikut!\nIbu\nIbu, kau bangun paling pagi\nMenyiapkan sarapan untukku\nTerima kasih, Ibu\nAku sayang padamu\n\nPesan puisi itu adalah …|Kita harus menyayangi dan berterima kasih kepada ibu|Kita boleh bangun siang|Kita tidak perlu sarapan",
+"Bab 1 · Mengenal Perasaan\nTemanmu sedang sedih karena mainannya rusak. Sikap yang baik adalah …|Menghibur dan mengajaknya bermain|Menertawakannya|Meninggalkannya",
+"Bab 1 · Mengenal Perasaan\nHuruf besar (kapital) dipakai pada …|Awal kalimat dan nama orang|Akhir kalimat|Setiap huruf di tengah kata",
+"Bab 1 · Mengenal Perasaan\nPenulisan kalimat yang benar adalah …|Andi pergi ke sekolah.|andi pergi ke sekolah.|Andi pergi ke sekolah",
+{t:"pgk",q:"Bab 1 · Mengenal Perasaan\nPilihlah semua kata yang menunjukkan perasaan!",opts:["Senang","Meja","Sedih","Takut","Berlari"],ans:[0,2,3]},
+{t:"bs",q:"Bab 1 · Mengenal Perasaan\nTentukan benar atau salah pernyataan berikut!",items:[["Kalimat diawali dengan huruf besar.",true],["Nama orang ditulis dengan huruf kecil.",false],["Kalimat berita diakhiri dengan tanda titik.",true]]},
+{t:"cocok",q:"Bab 1 · Mengenal Perasaan\nPasangkan kejadian dengan perasaan yang tepat!",pairs:[["Mendapat hadiah ulang tahun","Senang"],["Mainan kesayangan rusak","Sedih"],["Mendengar petir yang keras","Takut"],["Buku PR dicoret-coret adik","Kesal"]]},
+"Bab 2 · Menjaga Kesehatan\nMakanan bergizi artinya makanan yang …|Mengandung zat yang baik untuk tubuh|Rasanya sangat manis|Harganya mahal",
+"Bab 2 · Menjaga Kesehatan\nKata \"rutin\" pada kalimat \"Kami rutin berolahraga\" artinya …|Dilakukan secara teratur|Dilakukan sekali saja|Tidak pernah dilakukan",
+"Bab 2 · Menjaga Kesehatan\n\"Adik minum susu.\"\nSubjek kalimat tersebut adalah …|Adik|Minum|Susu",
+"Bab 2 · Menjaga Kesehatan\n\"Ibu memasak sayur.\"\nPredikat kalimat tersebut adalah …|Memasak|Ibu|Sayur",
+"Bab 2 · Menjaga Kesehatan\nPerhatikan grafik buah kesukaan siswa kelas 2 berikut!\nApel    ●●●● (4 siswa)\nJeruk   ●●●●●● (6 siswa)\nPisang  ●● (2 siswa)\n\nBuah yang paling banyak disukai adalah …|Jeruk|Apel|Pisang",
+"Bab 2 · Menjaga Kesehatan\nUrutan mencuci tangan yang benar adalah …|Basahi tangan – beri sabun – gosok tangan – bilas – keringkan|Keringkan – beri sabun – bilas – basahi tangan – gosok tangan|Gosok tangan – keringkan – basahi tangan – bilas – beri sabun",
+{t:"pgk",q:"Bab 2 · Menjaga Kesehatan\nPilihlah semua kegiatan untuk menjaga kesehatan!",opts:["Mencuci tangan sebelum makan","Makan sayur dan buah","Tidur larut malam","Berolahraga","Jajan sembarangan"],ans:[0,1,3]},
+{t:"pgk",q:"Bab 2 · Menjaga Kesehatan\nPilihlah semua kalimat yang memiliki subjek, predikat, dan objek!",opts:["Rani menyapu halaman.","Adik tidur.","Ayah membaca buku.","Kucing berlari.","Ibu menanam bunga."],ans:[0,2,4]},
+{t:"bs",q:"Bab 2 · Menjaga Kesehatan\nTentukan benar atau salah pernyataan berikut!",items:[["Pada kalimat \"Budi menendang bola\", kata Budi adalah subjek.",true],["Pada kalimat \"Ayah membaca koran\", kata koran adalah predikat.",false],["Kalimat \"Adik makan apel\" memiliki subjek, predikat, dan objek.",true]]},
+{t:"cocok",q:"Bab 2 · Menjaga Kesehatan\nPerhatikan kalimat \"Ibu menyapu lantai.\"\nPasangkan setiap kata dengan bagian kalimatnya!",pairs:[["Ibu","Subjek"],["menyapu","Predikat"],["lantai","Objek"]]},
+"Bab 3 · Berhati-hati di Mana Saja\nSaat berbicara di perpustakaan, suara kita harus …|Pelan|Keras|Berteriak",
+"Bab 3 · Berhati-hati di Mana Saja\nDi tempat itu ada banyak buku dan rak. Orang-orang membaca dengan tenang.\nTempat itu adalah …|Perpustakaan|Pasar|Lapangan",
+"Bab 3 · Berhati-hati di Mana Saja\nDi tempat itu ada dokter dan perawat. Orang sakit datang untuk berobat.\nTempat itu adalah …|Rumah sakit|Sekolah|Kebun",
+"Bab 3 · Berhati-hati di Mana Saja\nPenulisan \"di\" sebagai kata depan yang benar adalah …|Ayah bekerja di kantor.|Ayah bekerja dikantor.|Ayah bekerja di-kantor.",
+"Bab 3 · Berhati-hati di Mana Saja\nPenulisan \"di\" sebagai awalan yang benar adalah …|Bola itu ditendang Budi.|Bola itu di tendang Budi.|Bola itu di-tendang Budi.",
+"Bab 3 · Berhati-hati di Mana Saja\n\"Awas, lantainya licin …\"\nTanda baca yang tepat di akhir kalimat tersebut adalah …|Tanda seru (!)|Tanda tanya (?)|Tanda koma (,)",
+{t:"pgk",q:"Bab 3 · Berhati-hati di Mana Saja\nPilihlah semua penulisan \"di\" yang benar!",opts:["di sekolah","dimakan","di baca","dirumah","di pasar"],ans:[0,1,4]},
+{t:"bs",q:"Bab 3 · Berhati-hati di Mana Saja\nTentukan benar atau salah pernyataan berikut!",items:[["Saat teman sedang ujian di kelas, kita boleh berteriak.",false],["Kalimat peringatan diakhiri dengan tanda seru.",true],["Kata \"dipukul\" ditulis serangkai.",true],["Kata \"di meja\" ditulis serangkai menjadi \"dimeja\".",false]]},
+{t:"cocok",q:"Bab 3 · Berhati-hati di Mana Saja\nPasangkan ciri-ciri dengan nama tempatnya!",pairs:[["Banyak penjual dan pembeli","Pasar"],["Guru dan murid belajar bersama","Sekolah"],["Ada ombak dan pasir","Pantai"],["Tempat menunggu kereta api","Stasiun"]]},
+{t:"cocok",q:"Bab 3 · Berhati-hati di Mana Saja\nPasangkan kalimat dengan tanda baca di akhirnya!",pairs:[["Awas, ada ular","Tanda seru (!)"],["Di mana tasmu","Tanda tanya (?)"],["Adik sedang tidur","Tanda titik (.)"]]},
+"Bab 4 · Keluargaku Unik\nFakta adalah …|Sesuatu yang benar-benar ada atau terjadi|Pendapat seseorang|Cerita khayalan",
+"Bab 4 · Keluargaku Unik\nOpini adalah …|Pendapat seseorang|Kejadian yang pasti benar|Angka dalam grafik",
+"Bab 4 · Keluargaku Unik\nKalimat yang merupakan fakta adalah …|Keluarga Rina terdiri dari ayah, ibu, Rina, dan adik.|Keluarga Rina paling bahagia sedunia.|Masakan ibu Rina paling enak.",
+"Bab 4 · Keluargaku Unik\n\"Ibu menjahit baju.\"\nBentuk kalimat pasif dari kalimat tersebut adalah …|Baju dijahit oleh ibu.|Ibu dijahit baju.|Baju menjahit ibu.",
+"Bab 4 · Keluargaku Unik\nPerhatikan infografis berikut!\nKELUARGA DINA\n• Ayah: petani\n• Ibu: guru\n• Kakak: kelas 5 SD\n• Dina: kelas 2 SD\n\nPekerjaan ibu Dina adalah …|Guru|Petani|Dokter",
+"Bab 4 · Keluargaku Unik\nPerhatikan infografis berikut!\nKELUARGA DINA\n• Ayah: petani\n• Ibu: guru\n• Kakak: kelas 5 SD\n• Dina: kelas 2 SD\n\nKakak Dina duduk di kelas …|5 SD|2 SD|6 SD",
+{t:"pgk",q:"Bab 4 · Keluargaku Unik\nPilihlah semua kalimat yang merupakan opini!",opts:["Ayah bekerja di sawah.","Kue buatan nenek paling lezat.","Rumah kami bercat hijau.","Adik lebih lucu daripada semua bayi.","Liburan bersama keluarga sangat menyenangkan."],ans:[1,3,4]},
+{t:"pgk",q:"Bab 4 · Keluargaku Unik\nPilihlah semua kalimat pasif!",opts:["Ibu memasak nasi.","Bola ditendang Budi.","Surat ditulis oleh kakak.","Ayah membaca koran.","Lantai disapu adik."],ans:[1,2,4]},
+{t:"bs",q:"Bab 4 · Keluargaku Unik\nTentukan benar atau salah pernyataan berikut!",items:[["Fakta dapat dibuktikan kebenarannya.",true],["\"Ayahku ayah terbaik di dunia\" adalah fakta.",false],["\"Kue dimakan adik\" adalah kalimat pasif.",true],["\"Kakak menulis surat\" adalah kalimat pasif.",false]]},
+{t:"cocok",q:"Bab 4 · Keluargaku Unik\nPasangkan anggota keluarga dengan sebutannya!",pairs:[["Ayah dari ayah","Kakek"],["Ibu dari ibu","Nenek"],["Adik laki-laki ayah","Paman"],["Saudara perempuan ibu","Bibi"]]}
 ]},
 {id:"mtk",nama:"Matematika",ab:"MTK",c:"#f08a24",soal:[
 "345 dibaca …|Tiga ratus empat puluh lima|Tiga ratus lima puluh empat|Empat ratus tiga puluh lima",
@@ -354,47 +368,47 @@ P2+"Buah apa yang dipetik Rani?|Mangga|Jeruk|Rambutan",
 "5, 10, 15, 20, …\nBilangan berikutnya adalah …|25|21|30",
 "Bilangan tiga angka yang paling besar adalah …|999|900|100"
 ]},
-{id:"seni",nama:"Seni Budaya",ab:"SB",c:"#b03ea8",soal:[
-"Warna primer (warna pokok) adalah …|Merah, kuning, biru|Hijau, ungu, jingga|Hitam, putih, abu-abu",
-"Warna merah dicampur warna kuning menjadi warna …|Jingga|Hijau|Ungu",
-"Warna biru dicampur warna kuning menjadi warna …|Hijau|Jingga|Cokelat",
-"Warna merah dicampur warna biru menjadi warna …|Ungu|Hijau|Kuning",
-"Warna hitam dicampur warna putih menjadi warna …|Abu-abu|Merah muda|Cokelat",
-"Warna daun yang masih segar adalah …|Hijau|Ungu|Hitam",
-"Garis yang bentuknya seperti gigi gergaji disebut garis …|Zig-zag|Lurus|Lengkung",
-"Bentuk pelangi menyerupai garis …|Lengkung|Lurus|Zig-zag",
-"Alat untuk mewarnai gambar adalah …|Krayon|Penghapus|Gunting",
-"Karya seni dengan menempelkan potongan bahan seperti biji-bijian atau kertas disebut …|Kolase|Lukisan|Patung",
-"Bahan yang dapat digunakan untuk membuat kolase adalah …|Biji-bijian dan daun kering|Air dan minyak|Pasir basah",
-"Karya dari gabungan potongan-potongan gambar yang ditempel disebut …|Montase|Origami|Batik",
-"Menggambar ekspresi artinya menggambar untuk …|Mengungkapkan perasaan|Menghitung angka|Menulis huruf",
-"Cepat atau lambatnya sebuah lagu disebut …|Tempo|Nada|Lirik",
-"Keras atau lemahnya suara dalam lagu disebut …|Dinamika|Tempo|Irama",
-"Do, re, mi, …\nNada sesudah mi adalah …|Fa|Sol|La",
-"Not angka 1 dibaca …|Do|Re|Si",
-"Not angka 5 dibaca …|Sol|Fa|La",
-"Lagu \"Gundul-Gundul Pacul\" berasal dari daerah …|Jawa Tengah|Papua|Sumatra Barat",
-"Lagu \"Ampar-Ampar Pisang\" berasal dari daerah …|Kalimantan Selatan|Bali|Aceh",
-"Lagu \"Rasa Sayange\" berasal dari daerah …|Maluku|Jawa Barat|Riau",
-"Alat musik dari bambu yang dimainkan dengan cara digoyang adalah …|Angklung|Gitar|Piano",
-"Gamelan adalah alat musik tradisional dari daerah …|Jawa|Papua|Kalimantan",
-"Alat musik yang dimainkan dengan cara dipukul adalah …|Gendang|Seruling|Gitar",
-"Alat musik yang dimainkan dengan cara ditiup adalah …|Seruling|Gendang|Gitar",
-"Alat musik yang dimainkan dengan cara dipetik adalah …|Gitar|Drum|Angklung",
-"Bunyi panjang pendek yang teratur dalam lagu disebut …|Irama|Warna|Garis",
-"Gerakan tari biasanya diiringi dengan …|Musik|Gambar|Tulisan",
-"Tari Saman berasal dari daerah …|Aceh|Bali|Jawa Timur",
-"Tari Kecak berasal dari daerah …|Bali|Aceh|Papua",
-"Kesenian Reog Ponorogo berasal dari provinsi …|Jawa Timur|Jawa Barat|Sumatra Utara",
-"Gerakan tangan direntangkan dan dikepakkan dalam tari meniru gerak …|Burung|Ikan|Kucing",
-"Bahan untuk membuat gerabah adalah …|Tanah liat|Kain|Plastik",
-"Origami adalah seni melipat …|Kertas|Kayu|Batu",
-"Gambar diberi warna supaya terlihat …|Indah dan menarik|Kotor|Rusak",
-"Setelah selesai berkarya, alat dan bahan sebaiknya …|Dibersihkan dan dirapikan|Dibuang|Dibiarkan berserakan",
-"Gambar matahari biasanya berbentuk …|Lingkaran|Segitiga|Persegi",
-"Warna langit pada siang hari yang cerah adalah …|Biru|Hitam|Cokelat",
-"Bernyanyi secara bersama-sama dalam kelompok disebut …|Paduan suara|Solo|Duet",
-"Sikap tubuh yang baik saat bernyanyi adalah …|Berdiri tegak dan rileks|Membungkuk|Berbaring"
+{id:"seni",nama:"Seni Rupa",ab:"SR",c:"#b03ea8",soal:[
+"Bab 1 · Warna, Alat, Media, dan Bahan\nWarna adalah kesan yang ditangkap oleh … dari pantulan cahaya pada benda.|Mata|Telinga|Hidung",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nWarna primer disebut juga warna …|Pokok|Campuran|Gelap",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nWarna primer adalah warna yang …|Tidak dapat dibuat dari campuran warna lain|Dibuat dari campuran dua warna|Selalu berwarna gelap",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nWarna sekunder adalah warna …|Hasil campuran dua warna primer|Pokok yang tidak bisa dibuat|Yang hanya ada di pelangi",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nWarna merah dicampur warna kuning menjadi warna …|Jingga|Hijau|Ungu",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nWarna biru dicampur warna kuning menjadi warna …|Hijau|Jingga|Cokelat",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nWarna merah dicampur warna biru menjadi warna …|Ungu|Hijau|Kuning",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nAlat untuk mengoleskan cat air ke kertas adalah …|Kuas|Penggaris|Gunting",
+"Bab 1 · Warna, Alat, Media, dan Bahan\nMedia (tempat) yang biasa dipakai untuk menggambar dan mewarnai adalah …|Kertas gambar|Piring|Sendok",
+{t:"pgk",q:"Bab 1 · Warna, Alat, Media, dan Bahan\nPilihlah semua yang termasuk warna primer!",opts:["Merah","Hijau","Kuning","Ungu","Biru"],ans:[0,2,4]},
+{t:"pgk",q:"Bab 1 · Warna, Alat, Media, dan Bahan\nPilihlah semua yang termasuk warna sekunder!",opts:["Biru","Hijau","Jingga","Merah","Ungu"],ans:[1,2,4]},
+{t:"pgk",q:"Bab 1 · Warna, Alat, Media, dan Bahan\nPilihlah semua alat atau bahan yang dapat dipakai untuk mewarnai!",opts:["Krayon","Pensil warna","Penghapus","Cat air","Penggaris"],ans:[0,1,3]},
+{t:"bs",q:"Bab 1 · Warna, Alat, Media, dan Bahan\nTentukan benar atau salah pernyataan berikut!",items:[["Kuning termasuk warna primer.",true],["Hijau termasuk warna primer.",false],["Ungu adalah campuran merah dan biru.",true],["Jingga adalah campuran biru dan kuning.",false]]},
+{t:"cocok",q:"Bab 1 · Warna, Alat, Media, dan Bahan\nPasangkan campuran warna dengan hasilnya!",pairs:[["Merah + kuning","Jingga"],["Biru + kuning","Hijau"],["Merah + biru","Ungu"],["Hitam + putih","Abu-abu"]]},
+{t:"cocok",q:"Bab 1 · Warna, Alat, Media, dan Bahan\nPasangkan alat dengan kegunaannya!",pairs:[["Kuas","Mengoleskan cat air"],["Palet","Tempat mencampur cat"],["Gunting","Memotong kertas"],["Penghapus","Menghapus garis pensil"]]},
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nMencetak adalah cara membuat gambar dengan …|Menempelkan benda yang sudah diberi warna ke kertas|Melipat-lipat kertas|Menggunting kertas",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nBenda dari alam yang dapat dipakai untuk mencetak adalah …|Pelepah pisang|Batu besar|Air",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nSebelum ditempelkan ke kertas, benda cetakan harus diberi …|Cat atau pewarna|Air saja|Lem",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nBentuk geometris adalah bentuk yang …|Teratur dan dapat diukur|Tidak beraturan|Selalu bergerak",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nContoh bentuk geometris adalah …|Lingkaran|Daun|Awan",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nPapan tulis di kelas berbentuk …|Persegi panjang|Lingkaran|Segitiga",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nBentuk organik adalah bentuk yang …|Tidak beraturan, seperti bentuk benda di alam|Selalu memiliki sudut|Selalu dibuat dengan penggaris",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nContoh bentuk organik adalah …|Daun|Segitiga|Persegi",
+"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nAlat yang membantu menggambar garis lurus pada bentuk geometris adalah …|Penggaris|Kuas|Palet",
+{t:"pgk",q:"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nPilihlah semua yang termasuk bentuk geometris!",opts:["Daun","Lingkaran","Segitiga","Awan","Persegi"],ans:[1,2,4]},
+{t:"pgk",q:"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nPilihlah semua benda yang dapat dipakai untuk mencetak!",opts:["Potongan kentang","Pelepah pisang","Air","Tutup botol","Angin"],ans:[0,1,3]},
+{t:"bs",q:"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nTentukan benar atau salah pernyataan berikut!",items:[["Roda sepeda berbentuk lingkaran.",true],["Daun termasuk bentuk geometris.",false],["Awan termasuk bentuk organik.",true],["Bentuk geometris selalu tidak beraturan.",false]]},
+{t:"bs",q:"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nTentukan benar atau salah pernyataan tentang mencetak berikut!",items:[["Mencetak dapat memakai pelepah pisang.",true],["Hasil cetakan bisa dibuat berulang-ulang dengan bentuk yang sama.",true],["Benda cetakan tidak perlu diberi warna.",false]]},
+{t:"cocok",q:"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nPasangkan benda dengan bentuknya!",pairs:[["Jam dinding","Lingkaran"],["Penggaris segitiga","Segitiga"],["Papan catur","Persegi"],["Daun mangga","Bentuk organik"]]},
+{t:"cocok",q:"Bab 2 · Mencetak, Bentuk Geometris dan Organik\nPasangkan istilah dengan artinya!",pairs:[["Mencetak","Menempelkan benda berwarna ke kertas"],["Bentuk geometris","Bentuk teratur dan dapat diukur"],["Bentuk organik","Bentuk tidak beraturan seperti benda alam"]]},
+"Bab 3 · Pemandangan, Potret, dan Pola\nGambar yang menampilkan keindahan alam, seperti gunung, sawah, dan pantai, disebut gambar …|Pemandangan alam|Potret|Pola",
+"Bab 3 · Pemandangan, Potret, dan Pola\nPotret adalah gambar …|Wajah atau diri seseorang|Gunung dan sawah|Hewan di hutan",
+"Bab 3 · Pemandangan, Potret, dan Pola\nSaat menggambar potret teman, bagian yang perlu kita amati adalah …|Bentuk wajah, mata, hidung, dan mulut|Warna langit|Bentuk awan",
+"Bab 3 · Pemandangan, Potret, dan Pola\nPola adalah gambar yang dibuat dengan …|Mengulang bentuk secara teratur|Menggambar satu bentuk saja|Tanpa bentuk apa pun",
+"Bab 3 · Pemandangan, Potret, dan Pola\nKain tenun Nusantara biasanya dihiasi dengan …|Ragam hias|Tulisan huruf|Angka",
+"Bab 3 · Pemandangan, Potret, dan Pola\nKain tenun ulos berasal dari daerah …|Sumatra Utara|Papua|Bali",
+"Bab 3 · Pemandangan, Potret, dan Pola\nDalam gambar pemandangan, benda yang letaknya jauh digambar …|Lebih kecil|Lebih besar|Tidak perlu digambar",
+{t:"pgk",q:"Bab 3 · Pemandangan, Potret, dan Pola\nPilihlah semua yang biasa ada dalam gambar pemandangan alam!",opts:["Gunung","Sawah","Kalkulator","Matahari","Lemari"],ans:[0,1,3]},
+{t:"bs",q:"Bab 3 · Pemandangan, Potret, dan Pola\nTentukan benar atau salah pernyataan berikut!",items:[["Potret adalah gambar wajah seseorang.",true],["Pola dibuat dengan mengulang bentuk secara teratur.",true],["Kain tenun Nusantara adalah kain buatan luar negeri.",false],["Gambar pemandangan bisa berisi gunung dan sawah.",true]]},
+{t:"cocok",q:"Bab 3 · Pemandangan, Potret, dan Pola\nPasangkan gambar dengan jenisnya!",pairs:[["Gambar gunung dan sawah","Pemandangan alam"],["Gambar wajah ibu","Potret"],["Segitiga yang diulang berderet","Pola"],["Kain ulos","Kain tenun Nusantara"]]}
 ]},
 {id:"pjok",nama:"PJOK",ab:"OR",c:"#0f9aa8",soal:[
 "Gerak berpindah tempat disebut gerak …|Lokomotor|Nonlokomotor|Manipulatif",
@@ -532,8 +546,22 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 // Acak pilihan secara tetap (sama setiap dibuka) agar kunci tidak selalu A
 function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function parse(m){return m.soal.map((s,i)=>{const p=s.split("|");const q=p[0];let opts=[p[1],p[2],p[3]].map((t,k)=>({t,ok:k===0}));let h=hash(m.id+i);for(let k=opts.length-1;k>0;k--){h=Math.imul(h^(h>>>13),1103515245)>>>0;const j=h%(k+1);[opts[k],opts[j]]=[opts[j],opts[k]]}return{q,opts,key:opts.findIndex(o=>o.ok)}})}
+function mix(arr,seed){const a=arr.slice();let h=seed;for(let k=a.length-1;k>0;k--){h=Math.imul(h^(h>>>13),1103515245)>>>0;const j=h%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a}
+const LET="ABCDEFGH";
+function parse(m){return m.soal.map((s,i)=>{
+if(typeof s==="string"){const p=s.split("|");const opts=mix([p[1],p[2],p[3]].map((t,k)=>({t,ok:k===0})),hash(m.id+i));return{t:"pg",q:p[0],opts,key:opts.findIndex(o=>o.ok)}}
+if(s.t==="cocok"){let R=mix(s.pairs.map((p,k)=>({t:p[1],k})),hash(m.id+i));if(R.every((r,k)=>r.k===k))R=R.slice(1).concat(R[0]);return{t:"cocok",q:s.q,L:s.pairs.map(p=>p[0]),R,key:s.pairs.map((_,k)=>R.findIndex(r=>r.k===k))}}
+return Object.assign({},s)})}
 MAPEL.forEach(m=>m.items=parse(m));
+
+const JENIS={pg:"Pilihan ganda",pgk:"Pilihan ganda kompleks · pilih semua jawaban yang benar (lebih dari satu)",bs:"Benar atau salah · tentukan untuk setiap pernyataan",cocok:"Mencocokkan · pasangkan kiri dengan kanan yang tepat"};
+function isDone(it,a){if(a==null)return false;if(it.t==="pg")return true;if(it.t==="pgk")return a.length>0;return a.every(v=>v!=null)}
+function score(it,a){if(a==null)return 0;
+if(it.t==="pg")return a===it.key?1:0;
+if(it.t==="pgk")return a.length===it.ans.length&&it.ans.every(x=>a.includes(x))?1:0;
+if(it.t==="bs")return it.items.filter((x,k)=>a[k]===x[1]).length/it.items.length;
+return it.key.filter((x,k)=>a[k]===x).length/it.key.length}
+function blank(it){return it.t==="pgk"?[]:it.t==="bs"?it.items.map(()=>null):it.L.map(()=>null)}
 
 let mode=store.get("pas2_mode","latihan");
 let st=null;
@@ -543,45 +571,71 @@ $("nama").addEventListener("input",e=>store.set("pas2_nama",e.target.value));
 $("acak").checked=store.get("pas2_acak",false);
 $("acak").addEventListener("change",e=>store.set("pas2_acak",e.target.checked));
 
-function setMode(m){mode=m;store.set("pas2_mode",m);$("mLat").setAttribute("aria-pressed",m==="latihan");$("mUji").setAttribute("aria-pressed",m==="ujian");$("modeHint").textContent=m==="latihan"?"Mode Latihan: setelah memilih jawaban, langsung tahu benar atau salah.":"Mode Ujian: jawaban baru diperiksa setelah menekan tombol Selesai, seperti PAS sungguhan."}
+function setMode(m){mode=m;store.set("pas2_mode",m);$("mLat").setAttribute("aria-pressed",m==="latihan");$("mUji").setAttribute("aria-pressed",m==="ujian");$("modeHint").textContent=m==="latihan"?"Mode Latihan: setelah menjawab, langsung tahu benar atau salah.":"Mode Ujian: jawaban baru diperiksa setelah menekan tombol Selesai, seperti PAS sungguhan."}
 $("mLat").onclick=()=>setMode("latihan");$("mUji").onclick=()=>setMode("ujian");setMode(mode);
 
-function renderShelf(){$("shelf").innerHTML=MAPEL.map((m,i)=>`<button class="book" style="--c:${m.c}" data-i="${i}"><span class="ab">${esc(m.ab)}</span><h3>${esc(m.nama)}</h3><span class="n">${m.items.length} soal pilihan ganda</span>${best[m.id]!=null?`<span class="best">Nilai terbaik: ${best[m.id]}</span>`:`<span class="best">Belum dikerjakan</span>`}</button>`).join("");$("shelf").querySelectorAll(".book").forEach(b=>b.onclick=()=>start(MAPEL[+b.dataset.i]))}
+function jenisInfo(m){const c={};m.items.forEach(it=>c[it.t]=(c[it.t]||0)+1);return Object.keys(c).length===1?`${m.items.length} soal pilihan ganda`:`${m.items.length} soal · PG, PG kompleks, benar-salah, mencocokkan`}
+function renderShelf(){$("shelf").innerHTML=MAPEL.map((m,i)=>`<button class="book" style="--c:${m.c}" data-i="${i}"><span class="ab">${esc(m.ab)}</span><h3>${esc(m.nama)}</h3><span class="n">${jenisInfo(m)}</span>${best[m.id]!=null?`<span class="best">Nilai terbaik: ${best[m.id]}</span>`:`<span class="best">Belum dikerjakan</span>`}</button>`).join("");$("shelf").querySelectorAll(".book").forEach(b=>b.onclick=()=>start(MAPEL[+b.dataset.i]))}
 renderShelf();
 
 function show(id){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
 
-function start(m,only){let order=only||m.items.map((_,i)=>i);if($("acak").checked){order=order.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}}st={m,order,cur:0,ans:{}};$("qTitle").textContent=m.nama;show("quiz");draw()}
+function start(m,only){let order=only||m.items.map((_,i)=>i);if($("acak").checked){order=order.slice();for(let k=order.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[order[k],order[j]]=[order[j],order[k]]}}st={m,order,cur:0,ans:{},chk:{}};$("qTitle").textContent=m.nama;show("quiz");draw()}
 
-function draw(){const {m,order,cur,ans}=st;const it=m.items[order[cur]];const a=ans[cur];const done=Object.keys(ans).length;
+function locked(i){const it=st.m.items[st.order[i]];if(mode!=="latihan")return false;return it.t==="pg"?st.ans[i]!=null:!!st.chk[i]}
+
+function draw(){const {m,order,cur,ans}=st;const it=m.items[order[cur]];const a=ans[cur];const lock=locked(cur);
+const done=order.filter((qi,i)=>isDone(m.items[qi],ans[i])).length;
 $("qCount").textContent=`Dijawab ${done} dari ${order.length}`;$("progBar").style.width=(done/order.length*100)+"%";
-$("qNo").textContent=`Soal nomor ${cur+1}`;$("qText").innerHTML=fmt(it.q);
-const lock=mode==="latihan"&&a!=null;
-$("ans").innerHTML=it.opts.map((o,k)=>{let c="";if(lock){if(k===it.key)c="right";else if(k===a)c="wrong"}else if(k===a)c="sel";return`<button class="${c}" data-k="${k}"><b>${"ABC"[k]}</b><span>${fmt(o.t)}</span></button>`}).join("");
-$("ans").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(mode==="latihan"&&st.ans[st.cur]!=null)return;st.ans[st.cur]=+b.dataset.k;draw();if(mode==="ujian"&&st.cur<st.order.length-1)setTimeout(()=>{st.cur++;draw()},350)});
-$("fb").textContent=lock?(a===it.key?"Hebat, jawabanmu benar!":`Belum tepat. Jawaban yang benar: ${"ABC"[it.key]}${/[\u0600-\u06FF]/.test(it.opts[it.key].t)?"":". "+it.opts[it.key].t}`):"";
-$("fb").style.color=lock?(a===it.key?"var(--green)":"var(--red)"):"";
+$("qNo").textContent=`Soal nomor ${cur+1}`;$("qType").textContent=JENIS[it.t];$("qType").dataset.t=it.t;$("qText").innerHTML=fmt(it.q);
+let h="";
+if(it.t==="pg"){h=it.opts.map((o,k)=>{let c="";if(lock){if(k===it.key)c="right";else if(k===a)c="wrong"}else if(k===a)c="sel";return`<button class="${c}" data-k="${k}"><b>${LET[k]}</b><span>${fmt(o.t)}</span></button>`}).join("")}
+else if(it.t==="pgk"){const s=a||[];h=it.opts.map((o,k)=>{const on=s.includes(k),ok=it.ans.includes(k);let c=on?"sel":"";if(lock)c=on?(ok?"right":"wrong"):(ok?"miss":"");return`<button class="chk ${c}" data-k="${k}" aria-pressed="${on}"><b>${on?"✓":""}</b><span>${fmt(o)}</span></button>`}).join("")}
+else if(it.t==="bs"){const s=a||blank(it);h=`<div class="bs">`+it.items.map((x,k)=>`<div class="bsr"><span>${k+1}. ${fmt(x[0])}</span><div>`+[true,false].map(v=>{let c=s[k]===v?"sel":"";if(lock){if(v===x[1])c=s[k]===v?"right":"miss";else if(s[k]===v)c="wrong"}return`<button class="${c}" data-r="${k}" data-v="${v}">${v?"Benar":"Salah"}</button>`}).join("")+`</div></div>`).join("")+`</div>`}
+else{const s=a||blank(it);h=`<div class="bs">`+it.L.map((l,k)=>`<div class="bsr cc"><span><b class="lt">${k+1}</b> ${fmt(l)} →</span><div>`+it.R.map((r,j)=>{let c=s[k]===j?"sel":"";if(lock){if(j===it.key[k])c=s[k]===j?"right":"miss";else if(s[k]===j)c="wrong"}return`<button class="${c}" data-r="${k}" data-j="${j}">${fmt(r.t)}</button>`}).join("")+`</div></div>`).join("")+`</div>`}
+if(it.t!=="pg"&&mode==="latihan"&&!lock)h+=`<button class="btn ok" id="periksa" ${isDone(it,a)?"":"disabled"}>Periksa jawaban</button>`;
+$("ans").innerHTML=h;
+$("ans").querySelectorAll("button[data-k],button[data-r]").forEach(b=>b.onclick=()=>{if(locked(st.cur))return;const d=b.dataset;
+if(it.t==="pg"){st.ans[st.cur]=+d.k;draw();if(mode==="ujian"&&st.cur<st.order.length-1)setTimeout(()=>{st.cur++;draw()},350);return}
+let v=st.ans[st.cur]?st.ans[st.cur].slice():blank(it);
+if(it.t==="pgk"){const k=+d.k;v=v.includes(k)?v.filter(x=>x!==k):v.concat(k)}
+else if(it.t==="bs")v[+d.r]=d.v==="true";
+else v[+d.r]=+d.j;
+st.ans[st.cur]=v;draw()});
+if($("periksa"))$("periksa").onclick=()=>{st.chk[st.cur]=true;draw()};
+let fb="",col="";
+if(lock){const sc=score(it,a);col=sc===1?"var(--green)":"var(--red)";
+if(it.t==="pg")fb=sc===1?"Hebat, jawabanmu benar!":`Belum tepat. Jawaban yang benar: ${LET[it.key]}${/[؀-ۿ]/.test(it.opts[it.key].t)?"":". "+it.opts[it.key].t}`;
+else fb=sc===1?"Hebat, semua jawabanmu benar!":"Belum semuanya tepat. Jawaban yang benar ditandai garis hijau."}
+$("fb").textContent=fb;$("fb").style.color=col;
 $("prev").disabled=cur===0;$("next").disabled=cur===order.length-1;
-$("grid").innerHTML=order.map((qi,i)=>{let c="";if(ans[i]!=null){c=mode==="latihan"?(ans[i]===m.items[qi].key?"r":"w"):"done"}if(i===cur)c+=" cur";return`<button class="${c}" data-i="${i}" aria-label="Soal ${i+1}">${i+1}</button>`}).join("");
+$("grid").innerHTML=order.map((qi,i)=>{const t=m.items[qi];let c="";if(locked(i))c=score(t,ans[i])===1?"r":"w";else if(isDone(t,ans[i]))c="done";if(i===cur)c+=" cur";return`<button class="${c}" data-i="${i}" aria-label="Soal ${i+1}">${i+1}</button>`}).join("");
 $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.cur=+b.dataset.i;draw()})}
 
 $("prev").onclick=()=>{if(st.cur>0){st.cur--;draw()}};
 $("next").onclick=()=>{if(st.cur<st.order.length-1){st.cur++;draw()}};
-document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hide")||!$("modal").classList.contains("hide")||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();const k="abc".indexOf(e.key.toLowerCase());if(k>=0){const b=$("ans").querySelectorAll("button")[k];if(b)b.click()}});
+document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hide")||!$("modal").classList.contains("hide")||e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();const it=st.m.items[st.order[st.cur]];if(it.t!=="pg")return;const k="abc".indexOf(e.key.toLowerCase());if(k>=0){const b=$("ans").querySelectorAll("button")[k];if(b)b.click()}});
 
 function ask(text,yes){$("mText").textContent=text;$("modal").classList.remove("hide");$("mYes").onclick=()=>{$("modal").classList.add("hide");yes()};$("mNo").onclick=()=>$("modal").classList.add("hide")}
 $("keluar").onclick=()=>ask("Keluar dari soal ini? Jawaban yang sudah dikerjakan akan hilang.",()=>{stopSpeak();renderShelf();show("home")});
-$("selesai").onclick=()=>{const left=st.order.length-Object.keys(st.ans).length;ask(left?`Masih ada ${left} soal yang belum dijawab. Tetap selesai?`:"Semua soal sudah dijawab. Lihat nilai sekarang?",finish)};
+$("selesai").onclick=()=>{const left=st.order.filter((qi,i)=>!isDone(st.m.items[qi],st.ans[i])).length;ask(left?`Masih ada ${left} soal yang belum dijawab lengkap. Tetap selesai?`:"Semua soal sudah dijawab. Lihat nilai sekarang?",finish)};
 
-function finish(){stopSpeak();const {m,order,ans}=st;let benar=0;const wrong=[];
-const rows=order.map((qi,i)=>{const it=m.items[qi];const a=ans[i];const ok=a===it.key;if(ok)benar++;else wrong.push(qi);
-return`<div class="${ok?"":"x"}"><div class="q">${i+1}. ${fmt(it.q)}</div><small>${a==null?"Tidak dijawab":"Jawabanmu: "+"ABC"[a]+". "+fmt(it.opts[a].t)} ${ok?"✓":"· Kunci: "+"ABC"[it.key]+". "+fmt(it.opts[it.key].t)}</small></div>`}).join("");
-const nilai=Math.round(benar/order.length*100);
+function reviewText(it,a){
+if(it.t==="pg")return(a==null?"Tidak dijawab":"Jawabanmu: "+LET[a]+". "+fmt(it.opts[a].t))+(a===it.key?" ✓":" · Kunci: "+LET[it.key]+". "+fmt(it.opts[it.key].t));
+if(it.t==="pgk"){const s=a||[];return"Jawabanmu: "+(s.length?s.slice().sort().map(k=>fmt(it.opts[k])).join(", "):"tidak dijawab")+"<br>Kunci: "+it.ans.map(k=>fmt(it.opts[k])).join(", ")}
+if(it.t==="bs"){const s=a||blank(it);return it.items.map((x,k)=>`${k+1}. ${s[k]==null?"–":s[k]?"Benar":"Salah"} ${s[k]===x[1]?"✓":"✗ (kunci: "+(x[1]?"Benar":"Salah")+")"}`).join("<br>")}
+const s=a||blank(it);return it.L.map((l,k)=>`${fmt(l)} → ${s[k]==null?"–":fmt(it.R[s[k]].t)} ${s[k]===it.key[k]?"✓":"✗ (kunci: "+fmt(it.R[it.key[k]].t)+")"}`).join("<br>")}
+
+function finish(){stopSpeak();const {m,order,ans}=st;let total=0,full=0;const wrong=[];
+const rows=order.map((qi,i)=>{const it=m.items[qi];const sc=score(it,ans[i]);total+=sc;if(sc===1)full++;else wrong.push(qi);
+const part=it.t!=="pg"&&sc>0&&sc<1?` <small style="display:inline">(skor sebagian ${Math.round(sc*100)}%)</small>`:"";
+return`<div class="${sc===1?"":"x"}"><div class="q">${i+1}. ${fmt(it.q)}${part}</div><small>${reviewText(it,ans[i])}</small></div>`}).join("");
+const nilai=Math.round(total/order.length*100);
 if(order.length===m.items.length&&(best[m.id]==null||nilai>best[m.id])){best[m.id]=nilai;store.set("pas2_best",best)}
 const nama=$("nama").value.trim();
 $("rNilai").textContent=nilai;$("result").style.setProperty("--c",m.c);
 $("rMsg").textContent=(nilai>=90?"Luar biasa":nilai>=75?"Bagus sekali":nilai>=60?"Sudah baik, ayo terus belajar":"Tetap semangat, coba lagi ya")+(nama?", "+nama+"!":"!");
-$("rInfo").textContent=`${m.nama}: benar ${benar}, salah ${order.length-benar} dari ${order.length} soal.`;
+$("rInfo").textContent=`${m.nama}: benar semua ${full} soal, belum tepat ${order.length-full} dari ${order.length} soal.`;
 $("rev").innerHTML=rows;st.wrong=wrong;$("ulangSalah").classList.toggle("hide",!wrong.length);show("result")}
 $("ulang").onclick=()=>start(st.m);
 $("ulangSalah").onclick=()=>start(st.m,st.wrong);
@@ -589,7 +643,12 @@ $("pulang").onclick=()=>{renderShelf();show("home")};
 
 // Bacakan soal (membantu anak yang belum lancar membaca)
 function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
-$("baca").onclick=()=>{try{stopSpeak();const it=st.m.items[st.order[st.cur]];const sp=t=>t.replace(AR," (bacaan Arab) ");const txt=sp(it.q).replace(/…/g," titik titik ")+". "+it.opts.map((o,k)=>"ABC"[k]+". "+sp(o.t)).join(". ");const u=new SpeechSynthesisUtterance(txt);u.lang=st.m.id==="ing"?"id-ID":"id-ID";u.rate=.9;speechSynthesis.speak(u)}catch(e){$("fb").textContent="Perangkat ini belum bisa membacakan soal."}};
+$("baca").onclick=()=>{try{stopSpeak();const it=st.m.items[st.order[st.cur]];const sp=t=>t.replace(AR," (bacaan Arab) ").replace(/…/g," titik titik ");let txt=sp(it.q)+". ";
+if(it.t==="pg")txt+=it.opts.map((o,k)=>LET[k]+". "+sp(o.t)).join(". ");
+else if(it.t==="pgk")txt+="Pilih semua yang benar. "+it.opts.map(o=>sp(o)).join(". ");
+else if(it.t==="bs")txt+="Benar atau salah. "+it.items.map((x,k)=>(k+1)+". "+sp(x[0])).join(". ");
+else txt+="Pasangkan. "+it.L.map(l=>sp(l)).join(". ")+". Pilihannya: "+it.R.map(r=>sp(r.t)).join(". ");
+const u=new SpeechSynthesisUtterance(txt);u.lang="id-ID";u.rate=.9;speechSynthesis.speak(u)}catch(e){$("fb").textContent="Perangkat ini belum bisa membacakan soal."}};
 }
 </script>
 <script>
